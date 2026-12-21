@@ -1,37 +1,56 @@
 # A vida em um livro
 
-Simulador de vida narrativo e interativo. O projeto acompanha uma vida desde o nascimento, com origem gerada proceduralmente, acontecimentos, escolhas e consequências persistentes.
+Simulador de vida narrativo e interativo. Cada vida começa no nascimento e acompanha acontecimentos, escolhas, relações e consequências persistentes.
 
 ## Estado atual
 
-**Versão 0.1.0 — fundação do protótipo.** A aplicação já possui tela inicial, criação de protagonista, geração de origem, cenas narrativas, escolhas, registro de memórias, visão geral e salvamento local.
+**Versão 0.2.0 — núcleo de personagem em construção.** A aplicação possui criação de vida, geração de origem, cenas narrativas, escolhas, memórias, salvamento local e uma ficha ampliada. O modelo de personagem agora separa atributos, personalidade, habilidades e conhecimentos.
+
+Esta versão é uma fundação técnica. Os sistemas de habilidades, conhecimentos, relações e evolução ainda serão conectados gradualmente ao conteúdo jogável; não devem ser interpretados como mecânicas completas.
 
 ## Princípios
 
 - A narrativa é o centro da experiência.
 - Cada vida começa no nascimento.
 - O jogador escolhe apenas o nome; origem e circunstâncias são geradas.
-- Escolhas registram memórias e alteram atributos internos.
-- Personalidade, atributos, habilidades e conhecimentos serão sistemas distintos.
+- Atributos, personalidade, habilidades e conhecimentos são domínios separados.
+- Personalidade representa tendências mutáveis, não diagnósticos nem rótulos permanentes.
+- Escolhas registram memórias e podem alterar atributos e tendências.
 - O progresso é salvo localmente no dispositivo.
-- O MVP não depende de APIs pagas ou bibliotecas externas.
+- O MVP não depende de bibliotecas ou APIs pagas.
 
 ## Estrutura
 
-- `src/core`: regras, geração, estado, narrativa e persistência.
-- `src/ui`: construção das telas e componentes de interface.
-- `src/main.js`: inicialização e coordenação da aplicação.
-- `src/styles.css`: identidade visual responsiva.
+- `src/core/attributes.js`: definições e atualização de atributos.
+- `src/core/personality.js`: traços e desenvolvimento da personalidade.
+- `src/core/skills.js`: estrutura e evolução de habilidades.
+- `src/core/knowledge.js`: registro e aprofundamento de conhecimentos.
+- `src/core/generation.js`: criação procedural da vida.
+- `src/core/state.js`: aplicação de escolhas e progressão.
+- `src/core/storage.js`: salvamento e migração de dados.
+- `src/core/narrative.js`: cenas e escolhas narrativas.
+- `src/ui`: construção das telas.
+- `tests`: testes automatizados das regras centrais.
 
 ## Executar
 
 Abra `index.html` em um servidor web estático ou publique a raiz do repositório com GitHub Pages. O salvamento usa o armazenamento local do navegador; apagar os dados do site pode apagar a vida salva.
 
+## Testes
+
+Com Node.js 22 ou superior:
+
+```bash
+npm test
+```
+
+O GitHub Actions executa os testes em pushes para `main` e em pull requests.
+
 ## Próximas etapas
 
-1. Validar o fluxo no Safari do iPhone.
-2. Expandir o modelo de personagem e a ficha.
-3. Construir relações e memória de personagens secundários.
-4. Desenvolver eventos, consequências e passagem de tempo.
-5. Criar biografia e encerramento de vida.
+1. Validar o fluxo completo no Safari do iPhone.
+2. Criar progressão temporal orientada por acontecimentos, não apenas contagem de escolhas.
+3. Integrar habilidades e conhecimentos a atividades, oportunidades e consequências.
+4. Construir personagens secundários com memória e relações próprias.
+5. Desenvolver eventos, biografia e encerramento de vida.
 6. Ampliar universos e cenários com coerência sistêmica.
