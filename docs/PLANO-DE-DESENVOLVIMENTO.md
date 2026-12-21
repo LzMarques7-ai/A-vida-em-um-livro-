@@ -32,7 +32,7 @@ Conteúdos aprendidos ou descobertos, organizados por categoria, origem e profun
 
 1. Protótipo narrativo e persistência.
 2. Modelo estruturado de personagem.
-3. Atividades que desenvolvem habilidades e conhecimentos.
+3. Atividades que revelam habilidades e desenvolvem domínio pela prática; conhecimentos que se aprofundam com novas experiências.
 4. Personagens secundários e relações.
 5. Motor de eventos e consequências.
 6. Evolução temporal e biografia.
