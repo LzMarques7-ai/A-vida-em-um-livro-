@@ -49,14 +49,15 @@ test("escolha gera memória e atualiza estado sem alterar a vida anterior", () =
   assert.equal(next.age, 0);
 });
 
-test("duas escolhas avançam o tempo uma vez", () => {
+test("duas escolhas com duração padrão acumulam seis meses sem envelhecimento artificial", () => {
   const life = createLife("Alex");
   const choice = { id: "x", label: "Continuar" };
   const first = applyChoice(life, choice);
   const second = applyChoice(first, choice);
-  assert.equal(second.age, 1);
-  assert.equal(second.currentYear, life.currentYear + 1);
-  assert.equal(second.chapter, 2);
+  assert.equal(second.age, 0);
+  assert.equal(second.time.month, 6);
+  assert.equal(second.currentYear, life.currentYear);
+  assert.equal(second.chapter, 1);
 });
 
 test("habilidade evolui sem ultrapassar seu potencial", () => {
