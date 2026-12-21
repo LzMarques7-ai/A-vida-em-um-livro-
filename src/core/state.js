@@ -5,6 +5,7 @@ import { addKnowledge, createKnowledge } from "./knowledge.js";
 import { changeRelationship } from "./relationships.js";
 import { advanceCharacters } from "./characters.js";
 import { advanceTime } from "./time.js";
+import { advanceWorld } from "./world.js";
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function createId(prefix = "entry") {
