@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createAttributes, applyAttributeEffects } from "../src/core/attributes.js";
+import { createLife } from "../src/core/generation.js";
+import { applyChoice } from "../src/core/state.js";
+import { createSkill, improveSkill } from "../src/core/skills.js";
+import { createKnowledge, addKnowledge } from "../src/core/knowledge.js";
+
+test("cria atributos completos dentro da escala permitida", () => {
+  const attributes = createAttributes({ health: 120, curiosity: -10 });
+  assert.equal(attributes.health, 100);
+  assert.equal(attributes.curiosity, 0);
+  assert.equal(attributes.intelligence, 50);
+  assert.equal(Object.keys(attributes).length, 9);
+});
+
+test("efeitos de atributos ignoram chaves desconhecidas e limitam valores", () => {
+  const initial = createAttributes();
+  const next = applyAttributeEffects(initial, { curiosity: 80, unknown: 10 });
+  assert.equal(next.curiosity, 100);
+  assert.equal(next.unknown, undefined);
+  assert.equal(initial.curiosity, 50);
+});
+
+test("cria vida com sistemas de personagem separados", () => {
+  const life = createLife("Alex");
+  assert.equal(life.schemaVersion, 2);
+  assert.equal(life.name, "Alex");
+  assert.equal(life.personality.traits.openness >= 0, true);
+  assert.deepEqual(life.skills, []);
+  assert.deepEqual(life.knowledge, []);
+});
+
+test("escolha gera memória e atualiza estado sem alterar a vida anterior", () => {
+  const life = createLife("Alex");
+  const next = applyChoice(life, {
+    id: "observe",
+    label: "Observar",
+    memory: "Primeira observação",
+    consequence: "Prestou atenção ao ambiente.",
+    effects: { curiosity: 3 },
+    personalityEffects: { openness: 2 }
+  });
+
+  assert.equal(life.memories.length, 0);
+  assert.equal(next.memories.length, 1);
+  assert.equal(next.attributes.curiosity, life.attributes.curiosity + 3);
+  assert.equal(next.personality.traits.openness, life.personality.traits.openness + 2);
+  assert.equal(next.age, 0);
+});
+
+test("duas escolhas avançam o tempo uma vez", () => {
+  const life = createLife("Alex");
+  const choice = { id: "x", label: "Continuar" };
+  const first = applyChoice(life, choice);
+  const second = applyChoice(first, choice);
+  assert.equal(second.age, 1);
+  assert.equal(second.currentYear, life.currentYear + 1);
+  assert.equal(second.chapter, 2);
+});
+
+test("habilidade evolui sem ultrapassar seu potencial", () => {
+  const skill = createSkill({ id: "reading", name: "Leitura", domain: "Intelectual", level: 48, potential: 50 });
+  const improved = improveSkill([skill], "reading", 10, "2026-12-21");
+  assert.equal(improved[0].level, 50);
+  assert.equal(improved[0].lastPracticedAt, "2026-12-21");
+});
+
+test("conhecimento existente aprofunda em vez de duplicar", () => {
+  const entry = createKnowledge({ id: "plants", name: "Botânica básica", category: "Ciência" });
+  const updated = addKnowledge([entry], { ...entry, depth: 2, source: "estudo" });
+  assert.equal(updated.length, 1);
+  assert.equal(updated[0].depth, 2);
+});
