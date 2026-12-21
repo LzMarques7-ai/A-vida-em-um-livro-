@@ -1,58 +1,42 @@
 # A vida em um livro
 
-Simulador de vida narrativo e interativo. Cada vida começa no nascimento e acompanha acontecimentos, escolhas, relações e consequências persistentes.
+Simulador de vida narrativo e procedural. Cada vida começa no nascimento e acompanha escolhas, relações, acontecimentos e consequências persistentes.
 
-## Estado atual
+## Beta 0.3 — sistemas integrados em evolução
 
-**Versão 0.2.0 — núcleo de personagem em construção.** A aplicação possui criação de vida, geração de origem, cenas narrativas, escolhas, memórias, salvamento local e uma ficha ampliada. O modelo de personagem agora separa atributos, personalidade, habilidades e conhecimentos.
+Esta beta integra uma primeira fatia jogável mais ampla:
+- criação procedural de origem e núcleo familiar;
+- personagens secundários com idade, personalidade, objetivos, progresso e memórias próprias;
+- relações com proximidade, confiança, afeto, tensão e histórico;
+- calendário contínuo por dias e meses, sem envelhecimento artificial por contagem de cliques;
+- capítulos narrativos por fase da vida: primeiros anos, infância, adolescência, início da vida adulta e vida adulta;
+- atributos, personalidade, habilidades e conhecimentos como sistemas separados;
+- biografia e memórias da vida;
+- mundo com histórico independente que avança com os anos;
+- arquivo manual: somente vidas escolhidas pelo jogador são preservadas no arquivo;
+- migração de saves anteriores para o schema v3;
+- PWA com cache dos módulos principais.
 
-Esta versão é uma fundação técnica. Os sistemas de habilidades, conhecimentos, relações e evolução ainda serão conectados gradualmente ao conteúdo jogável; não devem ser interpretados como mecânicas completas.
+## Princípios que não podem ser quebrados
 
-## Princípios
+- A narrativa é o centro da experiência; a ficha é uma janela de consulta.
+- O jogador escolhe apenas o nome. Origem, família e circunstâncias são geradas.
+- Cada vida é independente. Não existe continuação jogável automática por filhos ou netos.
+- Uma consequência precisa respeitar a duração e a lógica do acontecimento. Uma pena de três anos altera o calendário, mas não encerra a vida.
+- Morte e encerramento são estados explícitos, nunca consequência arbitrária de uma escolha comum.
+- O arquivo não guarda vidas automaticamente; o jogador escolhe quais preservar.
+- Atributos, personalidade, habilidades e conhecimentos são domínios diferentes.
+- Talento não equivale a domínio. Habilidades precisam de prática e têm potencial individual.
+- Personagens secundários têm objetivos, memórias e progressão própria; não existem apenas para reagir ao protagonista.
+- O mundo não deve parar quando o protagonista não está no centro de um acontecimento.
+- Não depender de serviços ou APIs pagos para o núcleo.
 
-- A narrativa é o centro da experiência.
-- Cada vida começa no nascimento.
-- O jogador escolhe apenas o nome; origem e circunstâncias são geradas.
-- Atributos, personalidade, habilidades e conhecimentos são domínios separados.
-- Personalidade representa tendências mutáveis, não diagnósticos nem rótulos permanentes.
-- Escolhas registram memórias, podem alterar atributos e tendências, e podem abrir caminhos de prática e aprendizado.
-- Habilidades surgem quando uma atividade é experimentada; prática recorrente desenvolve domínio sem ultrapassar o potencial individual.
-- Conhecimentos são registrados por assunto e podem ganhar profundidade com novas experiências.
-- O progresso é salvo localmente no dispositivo.
-- O MVP não depende de bibliotecas ou APIs pagas.
+## Executar e testar
 
-## Estrutura
+Abra index.html em um servidor web estático ou publique a raiz do repositório com GitHub Pages. O salvamento da vida ativa e o arquivo usam armazenamento local do navegador.
 
-- `src/core/attributes.js`: definições e atualização de atributos.
-- `src/core/personality.js`: traços e desenvolvimento da personalidade.
-- `src/core/skills.js`: estrutura e evolução de habilidades.
-- `src/core/knowledge.js`: registro e aprofundamento de conhecimentos.
-- `src/core/generation.js`: criação procedural da vida.
-- `src/core/state.js`: aplicação de escolhas e progressão.
-- `src/core/storage.js`: salvamento e migração de dados.
-- `src/core/narrative.js`: cenas e escolhas narrativas.
-- `src/ui`: construção das telas.
-- `tests`: testes automatizados das regras centrais.
+Com Node.js 22 ou superior, execute: npm test.
 
-## Executar
+## Limitações conhecidas desta beta
 
-Abra `index.html` em um servidor web estático ou publique a raiz do repositório com GitHub Pages. O salvamento usa o armazenamento local do navegador; apagar os dados do site pode apagar a vida salva.
-
-## Testes
-
-Com Node.js 22 ou superior:
-
-```bash
-npm test
-```
-
-O GitHub Actions executa os testes em pushes para `main` e em pull requests.
-
-## Próximas etapas
-
-1. Validar o fluxo completo no Safari do iPhone.
-2. Criar progressão temporal orientada por acontecimentos, não apenas contagem de escolhas.
-3. Integrar habilidades e conhecimentos a atividades, oportunidades e consequências.
-4. Construir personagens secundários com memória e relações próprias.
-5. Desenvolver eventos, biografia e encerramento de vida.
-6. Ampliar universos e cenários com coerência sistêmica.
+Esta é uma beta de sistemas e fluxo, não o simulador final completo. A geração familiar ainda usa um conjunto pequeno de nomes e estruturas; a simulação autônoma de pessoas e mundo é deliberadamente leve; eventos históricos, economia, carreira, saúde, educação, relacionamentos complexos, consequências de longo prazo e finais ainda precisam de conteúdo e regras mais profundos. O catálogo de universos ainda não foi implementado. O Safari/iPhone e a publicação ainda precisam de validação real.
