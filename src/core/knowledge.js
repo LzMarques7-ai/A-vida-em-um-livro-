@@ -2,12 +2,8 @@ export function createKnowledge({ id, name, category, source = "descoberta", dep
   if (!id || !name || !category) {
     throw new TypeError("Um conhecimento precisa de identificador, nome e categoria.");
   }
-
   return {
-    id,
-    name,
-    category,
-    source,
+    id, name, category, source,
     depth: Math.max(1, Math.min(5, Math.round(depth))),
     acquiredAt
   };
