@@ -2,60 +2,49 @@ import { applyAttributeEffects } from "./attributes.js";
 import { applyPersonalityEffects } from "./personality.js";
 import { practiceSkill } from "./skills.js";
 import { addKnowledge, createKnowledge } from "./knowledge.js";
+import { changeRelationship } from "./relationships.js";
+import { advanceCharacters } from "./characters.js";
+import { advanceTime } from "./time.js";
 
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function createId(prefix = "entry") {
-  return globalThis.crypto?.randomUUID?.()
-    ?? `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  return globalThis.crypto?.randomUUID?.() ?? `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,10)}`;
 }
 
 export function applyChoice(life, choice, random = Math.random) {
-  if (!life || !choice || typeof choice.id !== "string" || typeof choice.label !== "string") {
-    throw new TypeError("Não foi possível aplicar uma escolha inválida.");
+  if (!life || life.status === "ended" || !choice || typeof choice.id !== "string" || typeof choice.label !== "string") {
+    throw new TypeError("Não foi possível aplicar uma escolha inválida ou a uma vida encerrada.");
   }
-
   const next = clone(life);
   const memory = {
-    id: createId("memory"),
-    year: next.currentYear,
-    age: next.age,
+    id: createId("memory"), year: next.currentYear, age: next.age,
     title: choice.memory || choice.label,
     description: choice.consequence || "Uma escolha foi feita, e a vida seguiu seu curso.",
-    choiceId: choice.id
+    choiceId: choice.id, category: choice.category ?? "experiência"
   };
   const date = new Date().toISOString();
-
   next.attributes = applyAttributeEffects(next.attributes, choice.effects);
-  next.personality = applyPersonalityEffects(
-    next.personality ?? { traits: {}, development: {}, history: [] },
-    choice.personalityEffects,
-    memory
-  );
-
-  for (const activity of choice.practice ?? []) {
-    next.skills = practiceSkill(next.skills ?? [], activity, date, random);
-  }
-
+  next.personality = applyPersonalityEffects(next.personality, choice.personalityEffects, memory);
+  for (const activity of choice.practice ?? []) next.skills = practiceSkill(next.skills, activity, date, random);
   for (const item of choice.knowledgeGains ?? []) {
-    const entry = createKnowledge({
-      ...item,
-      source: item.source ?? "experiência",
-      acquiredAt: date
-    });
-    next.knowledge = addKnowledge(next.knowledge ?? [], entry);
+    next.knowledge = addKnowledge(next.knowledge, createKnowledge({ ...item, source: item.source ?? "experiência", acquiredAt: date }));
   }
-
+  for (const relation of choice.relationshipEffects ?? []) {
+    next.relationships = changeRelationship(next.relationships, relation.characterId, relation.effects, memory);
+  }
   next.memories.push(memory);
-  next.sceneIndex += 1;
-  if (next.sceneIndex % 2 === 0) {
-    next.age += 1;
-    next.currentYear += 1;
-    next.chapter += 1;
-  }
+  next.biography.push({ year: next.currentYear, age: next.age, text: choice.consequence ?? choice.label, category: choice.category ?? "experiência" });
+  const timed = advanceTime(next, choice.duration ?? { months: 1 });
+  timed.characters = advanceCharacters(timed.characters, timed.currentYear - next.currentYear);
+  timed.world = { ...timed.world, year: timed.currentYear };
+  timed.sceneIndex += 1;
+  timed.updatedAt = date;
+  return timed;
+}
 
-  next.updatedAt = date;
-  return next;
+export function endLife(life, cause = "causa não registrada") {
+  if (!life || life.status === "ended") return life;
+  return { ...clone(life), status: "ended", endedAt: new Date().toISOString(),
+    ending: { cause, year: life.currentYear, age: life.age },
+    biography: [...life.biography, { year: life.currentYear, age: life.age, text: `${life.name} morreu aos ${life.age} anos. Causa: ${cause}.`, category: "encerramento" }] };
 }
