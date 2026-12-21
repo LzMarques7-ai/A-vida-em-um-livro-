@@ -1,8 +1,29 @@
+import { ATTRIBUTE_DEFINITIONS } from "../core/attributes.js";
+import { PERSONALITY_TRAITS } from "../core/personality.js";
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function renderMeter(label, value, description) {
+  const item = element("div", "profile-meter");
+  const heading = element("div", "meter-heading");
+  heading.append(element("span", "meter-label", label), element("span", "meter-value", String(value)));
+  const track = element("div", "meter-track");
+  track.setAttribute("role", "meter");
+  track.setAttribute("aria-label", label);
+  track.setAttribute("aria-valuemin", "0");
+  track.setAttribute("aria-valuemax", "100");
+  track.setAttribute("aria-valuenow", String(value));
+  const fill = element("span", "meter-fill");
+  fill.style.width = `${value}%`;
+  track.append(fill);
+  item.append(heading, track);
+  if (description) item.append(element("p", "meter-description", description));
+  return item;
 }
 
 export function renderCreation(container, onSubmit, onBack) {
@@ -80,9 +101,11 @@ export function renderProfile(container, life, onBack) {
   const section = element("section", "profile-screen");
   section.append(element("p", "eyebrow", "Registro da vida"));
   section.append(element("h1", "", life.name));
+
   const facts = [
     ["Idade", `${life.age} anos`],
     ["Nascimento", String(life.birthYear)],
+    ["Ano atual", String(life.currentYear)],
     ["Origem", `${life.location.city}, ${life.location.state}`],
     ["Família", life.family],
     ["Memórias", String(life.memories.length)]
@@ -92,7 +115,38 @@ export function renderProfile(container, life, onBack) {
     list.append(element("dt", "", label), element("dd", "", value));
   }
   section.append(list);
-  section.append(element("p", "small-note", "Os atributos e traços ainda estão em desenvolvimento. Eles não são apresentados como números definitivos nesta versão."));
+
+  const attributes = element("section", "profile-section");
+  attributes.append(element("h2", "", "Atributos"));
+  attributes.append(element("p", "section-intro", "Capacidades e condições que podem mudar com experiências, ambiente e passagem do tempo."));
+  for (const [key, definition] of Object.entries(ATTRIBUTE_DEFINITIONS)) {
+    attributes.append(renderMeter(definition.label, life.attributes?.[key] ?? 50, definition.description));
+  }
+  section.append(attributes);
+
+  const personality = element("section", "profile-section");
+  personality.append(element("h2", "", "Personalidade"));
+  personality.append(element("p", "section-intro", "Tendências atuais, não rótulos permanentes. A personalidade pode se desenvolver ao longo da vida."));
+  for (const [key, definition] of Object.entries(PERSONALITY_TRAITS)) {
+    const value = life.personality?.traits?.[key] ?? 50;
+    personality.append(renderMeter(definition.label, value, definition.description));
+  }
+  section.append(personality);
+
+  const skills = element("section", "profile-section");
+  skills.append(element("h2", "", "Habilidades"));
+  skills.append(element("p", "section-intro", life.skills?.length
+    ? life.skills.map(skill => `${skill.name} · domínio ${skill.level}/100`).join(" · ")
+    : "Nenhuma habilidade desenvolvida ou identificada até agora."));
+  section.append(skills);
+
+  const knowledge = element("section", "profile-section");
+  knowledge.append(element("h2", "", "Conhecimentos"));
+  knowledge.append(element("p", "section-intro", life.knowledge?.length
+    ? life.knowledge.map(item => `${item.name} · profundidade ${item.depth}/5`).join(" · ")
+    : "Ainda não há conhecimentos registrados."));
+  section.append(knowledge);
+
   const back = element("button", "button button-secondary", "Voltar à história");
   back.type = "button";
   back.addEventListener("click", onBack);
