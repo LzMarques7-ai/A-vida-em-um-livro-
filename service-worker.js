@@ -1,4 +1,4 @@
-const CACHE_NAME = "a-vida-em-um-livro-v1";
+const CACHE_NAME = "a-vida-em-um-livro-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,10 @@ const APP_SHELL = [
   "./src/styles.css",
   "./src/main.js",
   "./src/core/constants.js",
+  "./src/core/attributes.js",
+  "./src/core/personality.js",
+  "./src/core/skills.js",
+  "./src/core/knowledge.js",
   "./src/core/generation.js",
   "./src/core/state.js",
   "./src/core/storage.js",
