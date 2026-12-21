@@ -135,16 +135,33 @@ export function renderProfile(container, life, onBack) {
 
   const skills = element("section", "profile-section");
   skills.append(element("h2", "", "Habilidades"));
-  skills.append(element("p", "section-intro", life.skills?.length
-    ? life.skills.map(skill => `${skill.name} · domínio ${skill.level}/100`).join(" · ")
-    : "Nenhuma habilidade desenvolvida ou identificada até agora."));
+  skills.append(element("p", "section-intro", "Competências se desenvolvem com prática. O potencial representa um limite individual estimado, não domínio garantido."));
+  if (life.skills?.length) {
+    for (const skill of life.skills) {
+      const entry = element("div", "record-entry");
+      entry.append(element("div", "record-title", skill.name));
+      entry.append(element("p", "record-meta", `${skill.domain} · domínio ${skill.level}/100 · potencial ${skill.potential}/100`));
+      entry.append(element("p", "record-meta", `${skill.practice} pontos de prática registrados`));
+      skills.append(entry);
+    }
+  } else {
+    skills.append(element("p", "empty-record", "Nenhuma habilidade identificada. As primeiras atividades e experiências podem revelar interesses e aptidões."));
+  }
   section.append(skills);
 
   const knowledge = element("section", "profile-section");
   knowledge.append(element("h2", "", "Conhecimentos"));
-  knowledge.append(element("p", "section-intro", life.knowledge?.length
-    ? life.knowledge.map(item => `${item.name} · profundidade ${item.depth}/5`).join(" · ")
-    : "Ainda não há conhecimentos registrados."));
+  knowledge.append(element("p", "section-intro", "Assuntos aprendidos e aprofundados ao longo das experiências."));
+  if (life.knowledge?.length) {
+    for (const item of life.knowledge) {
+      const entry = element("div", "record-entry");
+      entry.append(element("div", "record-title", item.name));
+      entry.append(element("p", "record-meta", `${item.category} · profundidade ${item.depth}/5 · ${item.source}`));
+      knowledge.append(entry);
+    }
+  } else {
+    knowledge.append(element("p", "empty-record", "Ainda não há conhecimentos registrados."));
+  }
   section.append(knowledge);
 
   const back = element("button", "button button-secondary", "Voltar à história");
