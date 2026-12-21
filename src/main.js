@@ -1,7 +1,7 @@
 import { createLife } from "./core/generation.js";
 import { applyChoice } from "./core/state.js";
 import { getScene } from "./core/narrative.js";
-import { loadLife, saveLife, deleteLife } from "./core/storage.js";
+import { loadLife, saveLife } from "./core/storage.js";
 import { renderCreation, renderProfile, renderStory } from "./ui/render.js";
 
 const app = document.querySelector("#app");
@@ -10,7 +10,6 @@ const startButton = document.querySelector("#start-life");
 const resumeButton = document.querySelector("#resume-life");
 
 let currentLife = null;
-let previousView = "story";
 
 function setIndicator(message) {
   indicator.textContent = message;
@@ -66,7 +65,6 @@ function showStory() {
       showStory();
     },
     onProfile: () => {
-      previousView = "story";
       renderProfile(app, currentLife, showStory);
     },
     onExit: () => {
