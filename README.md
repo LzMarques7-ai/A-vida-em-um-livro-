@@ -15,7 +15,9 @@ Esta versão é uma fundação técnica. Os sistemas de habilidades, conheciment
 - O jogador escolhe apenas o nome; origem e circunstâncias são geradas.
 - Atributos, personalidade, habilidades e conhecimentos são domínios separados.
 - Personalidade representa tendências mutáveis, não diagnósticos nem rótulos permanentes.
-- Escolhas registram memórias e podem alterar atributos e tendências.
+- Escolhas registram memórias, podem alterar atributos e tendências, e podem abrir caminhos de prática e aprendizado.
+- Habilidades surgem quando uma atividade é experimentada; prática recorrente desenvolve domínio sem ultrapassar o potencial individual.
+- Conhecimentos são registrados por assunto e podem ganhar profundidade com novas experiências.
 - O progresso é salvo localmente no dispositivo.
 - O MVP não depende de bibliotecas ou APIs pagas.
 
