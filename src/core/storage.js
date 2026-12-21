@@ -1,6 +1,7 @@
 import { STORAGE_KEY } from "./constants.js";
 import { createAttributes } from "./attributes.js";
 import { createPersonality } from "./personality.js";
+import { createWorld } from "./world.js";
 export const ARCHIVE_KEY = "a-vida-em-um-livro:archive:v1";
 
 export function loadLife() {
@@ -10,7 +11,7 @@ export function loadLife() {
     if (parsed.schemaVersion < 3) {
       const migrated = { ...parsed, schemaVersion:3,
         attributes:createAttributes(parsed.attributes), personality:parsed.personality ?? createPersonality(),
-        time:parsed.time ?? {month:0,day:1,elapsedDays:0}, world:parsed.world ?? null,
+        time:parsed.time ?? {month:0,day:1,elapsedDays:0}, world:parsed.world ?? createWorld({year:parsed.birthYear,city:parsed.location?.city??"Cidade não registrada",state:parsed.location?.state??""}),
         characters:Array.isArray(parsed.characters)?parsed.characters:[],
         relationships:Array.isArray(parsed.relationships)?parsed.relationships:[],
         events:Array.isArray(parsed.events)?parsed.events:[], status:parsed.status ?? "alive",
