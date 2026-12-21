@@ -30,13 +30,3 @@ export const ORIGINS = [
     household: "A rotina da casa é tranquila, marcada por pequenos hábitos que todos parecem conhecer."
   }
 ];
-
-export const INITIAL_ATTRIBUTES = {
-  health: 100,
-  curiosity: 50,
-  sociability: 50,
-  resilience: 50,
-  confidence: 50
-};
-
-export const CHOICE_LIMIT = 2;
