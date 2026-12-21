@@ -1,0 +1,11 @@
+{
+  "name": "A vida em um livro",
+  "short_name": "A vida em um livro",
+  "description": "Um simulador de vida narrativo e interativo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11110f",
+  "theme_color": "#11110f"
+}
