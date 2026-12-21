@@ -1,5 +1,5 @@
 export function getScene(life) {
-  if (life.age === 0) {
+  if (life.memories.length === 0) {
     return {
       chapter: "O COMEÇO",
       title: "O primeiro dia",
