@@ -72,3 +72,31 @@ test("conhecimento existente aprofunda em vez de duplicar", () => {
   assert.equal(updated.length, 1);
   assert.equal(updated[0].depth, 2);
 });
+
+test("atividades descobrem habilidades e prática posterior desenvolve domínio", () => {
+  const life = createLife("Alex");
+  const choice = {
+    id: "draw",
+    label: "Desenhar",
+    practice: [{ id: "visual-art", name: "Expressão visual", domain: "Criativo", amount: 6 }]
+  };
+  const first = applyChoice(life, choice, () => 0.5);
+  assert.equal(first.skills.length, 1);
+  assert.equal(first.skills[0].name, "Expressão visual");
+  assert.equal(first.skills[0].potential, 68);
+  const second = applyChoice(first, choice, () => 0.5);
+  assert.ok(second.skills[0].level > first.skills[0].level);
+  assert.equal(second.skills[0].practice, 12);
+});
+
+test("escolha pode registrar conhecimento aprendido", () => {
+  const life = createLife("Alex");
+  const next = applyChoice(life, {
+    id: "learn",
+    label: "Aprender",
+    knowledgeGains: [{ id: "plants", name: "Botânica básica", category: "Ciência" }]
+  });
+  assert.equal(next.knowledge.length, 1);
+  assert.equal(next.knowledge[0].name, "Botânica básica");
+  assert.ok(next.knowledge[0].acquiredAt);
+});
