@@ -271,3 +271,62 @@ button:focus-visible, a:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+.profile-section {
+  margin-top: 42px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-section h2 {
+  margin: 0 0 9px;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.section-intro {
+  max-width: 570px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.profile-meter { margin: 0 0 21px; }
+
+.meter-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-family: system-ui, sans-serif;
+}
+
+.meter-label { color: var(--text); font-size: 11px; }
+.meter-value { color: var(--accent); font-size: 10px; font-variant-numeric: tabular-nums; }
+
+.meter-track {
+  overflow: hidden;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--border);
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.meter-description {
+  margin: 7px 0 0;
+  color: var(--subtle);
+  font-family: system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.profile-section > .button { margin-top: 12px; }
