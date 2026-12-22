@@ -5,6 +5,7 @@ import { generateFamily } from "./characters.js";
 import { createRelationship } from "./relationships.js";
 import { createWorld } from "./world.js";
 import { generateIdentity } from "./universe.js";
+import { createEducation } from "./education.js";
 function choose(items,random=Math.random){return items[Math.min(items.length-1,Math.floor(random()*items.length))];}
 function range(min,max,random){return min+Math.floor(random()*(max-min+1));}
 function createId(){return globalThis.crypto?.randomUUID?.()??("life-"+Date.now()+"-"+Math.random().toString(36).slice(2,10));}
@@ -28,6 +29,6 @@ export function createLife(name,random=Math.random){
  return {schemaVersion:5,id:createId(),name:cleanName,birthYear:origin.year,currentYear:origin.year,age:0,
  time:{month:0,day:1,elapsedDays:0},location:world.location,family:origin.family,household:origin.household,
  origin:{...context,city:origin.city,state:origin.state},world,identity,species:identity.species,appearance:identity.appearance,power:identity.power,
- characters,relationships,attributes,personality,skills:[],knowledge:[],memories:[],events:[],pendingEvent:null,lifeStage:"Nascimento",career:{status:"sem profissão",field:null,position:null,experience:0,education:null},economy:{balance:0,income:0,expenses:0,debt:0,history:[]},health:{condition:attributes.health,energy:70,stress:20,illnesses:[],history:[]},timeline:[{year:origin.year,age:0,stage:"Nascimento",summary:"O início de uma nova vida."}],story:{milestonesSeen:[],flags:{},history:[]},school:{enrolled:false,grade:0,performance:50,attendance:90,motivation:55,history:[]},chapter:1,sceneIndex:0,status:"alive",ending:null,
+ characters,relationships,attributes,personality,skills:[],knowledge:[],memories:[],events:[],pendingEvent:null,lifeStage:"Nascimento",career:{status:"sem profissão",field:null,position:null,experience:0,education:null},economy:{balance:0,income:0,expenses:0,debt:0,history:[]},health:{condition:attributes.health,energy:70,stress:20,illnesses:[],history:[]},timeline:[{year:origin.year,age:0,stage:"Nascimento",summary:"O início de uma nova vida."}],story:{milestonesSeen:[],flags:{},history:[]},school:createEducation(origin.year,random),chapter:1,sceneIndex:0,status:"alive",ending:null,
  biography:[],createdAt:timestamp,updatedAt:timestamp};
 }
