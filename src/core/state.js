@@ -44,6 +44,18 @@ export function applyChoice(life, choice, random = Math.random) {
   for (const relation of choice.relationshipEffects ?? []) {
     next.relationships = changeRelationship(next.relationships, relation.characterId, relation.effects, memory);
   }
+  if (choice.schoolEffects) {
+    const effects = choice.schoolEffects;
+    next.school = next.school ?? { enrolled: false, grade: 0, performance: 50, attendance: 90, motivation: 55, history: [] };
+    if (effects.enroll) next.school.enrolled = true;
+    for (const key of ["grade", "performance", "attendance", "motivation"]) {
+      if (effects[key] !== undefined) next.school[key] = effects[key];
+    }
+    for (const key of ["performance", "attendance", "motivation"]) {
+      if (effects[key] !== undefined && key !== "grade") next.school[key] = Math.max(0, Math.min(100, Math.round(next.school[key])));
+    }
+    next.school.history = [...(next.school.history ?? []), { year: next.currentYear, age: next.age, choiceId: choice.id, effects }].slice(-80);
+  }
   if (choice.storyEffects) {
     const effects = choice.storyEffects;
     if (effects.milestone && !next.story.milestonesSeen.includes(effects.milestone)) next.story.milestonesSeen.push(effects.milestone);
@@ -55,6 +67,12 @@ export function applyChoice(life, choice, random = Math.random) {
   next.biography.push({ year: next.currentYear, age: next.age, text: choice.consequence ?? choice.label, category: choice.category ?? "experiência" });
   const timed = advanceTime(next, choice.duration ?? { months: 1 });
   timed.characters = advanceCharacters(timed.characters, timed.currentYear - next.currentYear);
+  if (timed.school?.enrolled && timed.currentYear > next.currentYear) {
+    const yearsPassed = timed.currentYear - next.currentYear;
+    timed.school.grade = Math.min(12, (timed.school.grade ?? 1) + yearsPassed);
+    timed.school.performance = Math.max(0, Math.min(100, (timed.school.performance ?? 55) + (timed.school.motivation >= 60 ? 2 : -2) * yearsPassed));
+    timed.school.history = [...(timed.school.history ?? []), { year: timed.currentYear, age: timed.age, type: "progressão anual", grade: timed.school.grade }].slice(-80);
+  }
   timed.world = advanceWorld(timed.world, timed.currentYear - next.currentYear, random);
   timed.sceneIndex = (next.sceneIndex ?? 0) + 1;
   timed.chapter = Math.floor(timed.sceneIndex / 4) + 1;
