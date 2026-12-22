@@ -238,9 +238,9 @@ const LIFE_MILESTONES = [
     choice({id:"milestone-preschool-social",label:"Tentar brincar com uma criança que chamou sua atenção",consequence:"Uma primeira aproximação pode virar uma amizade, mas dividir brinquedos e espaço ainda exige aprendizado.",memory:"A primeira aproximação na escola",effects:{sociability:2,confidence:1},storyEffects:{milestone:"preschool-entry",flags:{preschool:"aproximação social"}},duration:{months:2}})
   ]},
   { age: 6, id: "primary-school-entry", chapter: "VIDA ESCOLAR", title: "O primeiro dia de aula", paragraphs: ["A escola passa a fazer parte da sua rotina. Há uma sala nova, uma professora, colegas que você ainda não conhece e atividades que exigem atenção de outro jeito.", "Aprender a ler, escrever, esperar sua vez e conviver com a turma será um processo. Nem todo começo é fácil."], choices: (life, person) => [
-    choice({id:"milestone-school-curiosity",label:"Fazer perguntas e se envolver nas atividades",consequence:"Sua curiosidade chama atenção e ajuda a transformar a sala em um lugar de descobertas. Você começa a construir uma relação ativa com o aprendizado.",memory:"O começo da vida escolar",effects:{curiosity:2,intelligence:1},practice:[{id:"school-learning",name:"Aprendizagem escolar",domain:"Intelectual",amount:4}],storyEffects:{milestone:"primary-school-entry",flags:{school:"participativo"}},duration:{months:3}}),
-    choice({id:"milestone-school-friend",label:"Tentar conhecer alguém da sua turma",consequence:"Você encontra uma primeira oportunidade de amizade. A escola começa a ser também um espaço de convivência.",memory:"Conhecer os primeiros colegas",effects:{sociability:2},relationshipEffects:person?[{characterId:person.id,effects:{closeness:1}}]:[],storyEffects:{milestone:"primary-school-entry",flags:{school:"foco nas amizades"}},duration:{months:3}}),
-    choice({id:"milestone-school-shy",label:"Observar a turma antes de se aproximar",consequence:"Você prefere entender como aquele ambiente funciona antes de participar. A adaptação pode ser mais reservada, sem significar falta de capacidade.",memory:"Observar antes de participar",effects:{perception:2,resilience:1},storyEffects:{milestone:"primary-school-entry",flags:{school:"adaptação reservada"}},duration:{months:3}})
+    choice({id:"milestone-school-curiosity",label:"Fazer perguntas e se envolver nas atividades",consequence:"Sua curiosidade chama atenção e ajuda a transformar a sala em um lugar de descobertas. Você começa a construir uma relação ativa com o aprendizado.",memory:"O começo da vida escolar",effects:{curiosity:2,intelligence:1},practice:[{id:"school-learning",name:"Aprendizagem escolar",domain:"Intelectual",amount:4}],storyEffects:{milestone:"primary-school-entry",flags:{school:"participativo"}},schoolEffects:{enroll:true,grade:1,performance:60,attendance:92,motivation:65},duration:{months:3}}),
+    choice({id:"milestone-school-friend",label:"Tentar conhecer alguém da sua turma",consequence:"Você encontra uma primeira oportunidade de amizade. A escola começa a ser também um espaço de convivência.",memory:"Conhecer os primeiros colegas",effects:{sociability:2},relationshipEffects:person?[{characterId:person.id,effects:{closeness:1}}]:[],storyEffects:{milestone:"primary-school-entry",flags:{school:"foco nas amizades"}},schoolEffects:{enroll:true,grade:1,performance:55,attendance:90,motivation:72},duration:{months:3}}),
+    choice({id:"milestone-school-shy",label:"Observar a turma antes de se aproximar",consequence:"Você prefere entender como aquele ambiente funciona antes de participar. A adaptação pode ser mais reservada, sem significar falta de capacidade.",memory:"Observar antes de participar",effects:{perception:2,resilience:1},storyEffects:{milestone:"primary-school-entry",flags:{school:"adaptação reservada"}},schoolEffects:{enroll:true,grade:1,performance:58,attendance:88,motivation:58},duration:{months:3}})
   ]},
   { age: 11, id: "middle-school-transition", chapter: "FIM DA INFÂNCIA", title: "A escola começa a mudar", paragraphs: ["As matérias ficam mais exigentes e as relações entre colegas ganham novas camadas. Você percebe que já não é tratado como uma criança pequena, mas ainda está descobrindo como lidar com essa mudança.", "O que você construiu nos primeiros anos de escola pode ajudar — ou mostrar onde ainda precisa de apoio."], choices: () => [
     choice({id:"milestone-middle-study",label:"Criar um jeito próprio de organizar os estudos",consequence:"Você começa a desenvolver autonomia para lidar com tarefas mais difíceis.",memory:"Aprender a estudar com autonomia",effects:{discipline:2,intelligence:1},practice:[{id:"study-method",name:"Métodos de estudo",domain:"Intelectual",amount:4}],storyEffects:{milestone:"middle-school-transition",flags:{study:"método próprio"}},duration:{months:3}}),
@@ -248,9 +248,9 @@ const LIFE_MILESTONES = [
     choice({id:"milestone-middle-help",label:"Pedir ajuda numa matéria em que está com dificuldade",consequence:"Reconhecer uma dificuldade permite procurar apoio antes que ela se transforme numa barreira maior.",memory:"Pedir ajuda para aprender",effects:{confidence:1,resilience:2},storyEffects:{milestone:"middle-school-transition",flags:{study:"apoio procurado"}},duration:{months:2}})
   ]},
   { age: 15, id: "secondary-school-entry", chapter: "ADOLESCÊNCIA", title: "Um novo ciclo: ensino médio", paragraphs: ["Você entra em uma etapa em que o conteúdo escolar se aprofunda e as conversas sobre futuro começam a aparecer com mais frequência.", "Ainda não é necessário ter todas as respostas. Mas escolhas sobre estudo, interesses e convivência começam a abrir alguns caminhos e deixar outros para depois."], choices: () => [
-    choice({id:"milestone-secondary-academic",label:"Investir nas matérias e pensar em continuar estudando",consequence:"Você começa a construir uma base para processos seletivos e formações futuras.",memory:"Começar a pensar no caminho acadêmico",effects:{intelligence:2,discipline:1},practice:[{id:"academic-study",name:"Estudo acadêmico",domain:"Intelectual",amount:4}],storyEffects:{milestone:"secondary-school-entry",flags:{future:"interesse acadêmico"}},duration:{months:3}}),
-    choice({id:"milestone-secondary-vocational",label:"Conhecer cursos técnicos e profissões",consequence:"Você descobre possibilidades práticas de formação e começa a relacionar interesses com o mundo do trabalho.",memory:"Conhecer caminhos profissionais",effects:{curiosity:2,confidence:1},practice:[{id:"career-exploration",name:"Exploração profissional",domain:"Prático",amount:3}],storyEffects:{milestone:"secondary-school-entry",flags:{future:"exploração profissional"}},duration:{months:3}}),
-    choice({id:"milestone-secondary-balance",label:"Tentar equilibrar escola, amizades e interesses pessoais",consequence:"Você procura uma rotina que não seja definida apenas pelas cobranças externas.",memory:"Buscar equilíbrio na adolescência",effects:{resilience:1,sociability:1},storyEffects:{milestone:"secondary-school-entry",flags:{future:"equilíbrio pessoal"}},duration:{months:3}})
+    choice({id:"milestone-secondary-academic",label:"Investir nas matérias e pensar em continuar estudando",consequence:"Você começa a construir uma base para processos seletivos e formações futuras.",memory:"Começar a pensar no caminho acadêmico",effects:{intelligence:2,discipline:1},practice:[{id:"academic-study",name:"Estudo acadêmico",domain:"Intelectual",amount:4}],storyEffects:{milestone:"secondary-school-entry",flags:{future:"interesse acadêmico"}},schoolEffects:{grade:10,performance:3,motivation:4},duration:{months:3}}),
+    choice({id:"milestone-secondary-vocational",label:"Conhecer cursos técnicos e profissões",consequence:"Você descobre possibilidades práticas de formação e começa a relacionar interesses com o mundo do trabalho.",memory:"Conhecer caminhos profissionais",effects:{curiosity:2,confidence:1},practice:[{id:"career-exploration",name:"Exploração profissional",domain:"Prático",amount:3}],storyEffects:{milestone:"secondary-school-entry",flags:{future:"exploração profissional"}},schoolEffects:{grade:10,motivation:5},duration:{months:3}}),
+    choice({id:"milestone-secondary-balance",label:"Tentar equilibrar escola, amizades e interesses pessoais",consequence:"Você procura uma rotina que não seja definida apenas pelas cobranças externas.",memory:"Buscar equilíbrio na adolescência",effects:{resilience:1,sociability:1},storyEffects:{milestone:"secondary-school-entry",flags:{future:"equilíbrio pessoal"}},schoolEffects:{grade:10,attendance:2,motivation:5},duration:{months:3}})
   ]},
   { age: 18, id: "adult-transition", chapter: "INÍCIO DA VIDA ADULTA", title: "A vida depois da escola", paragraphs: ["A etapa escolar regular chega ao fim para muita gente, mas isso não significa que exista um único caminho correto. Faculdade, curso técnico, trabalho, um período de preparação ou combinações entre eles são possibilidades diferentes.", "As condições financeiras, os vínculos e as experiências acumuladas influenciam o que está ao seu alcance agora."], choices: (life) => [
     choice({id:"milestone-adult-university",label:"Tentar entrar em uma faculdade ou formação superior",consequence:"Você direciona energia para uma formação mais longa. O caminho exige planejamento, tempo e, dependendo das condições da família, recursos.",memory:"Considerar o ensino superior",effects:{intelligence:1,discipline:2},practice:[{id:"higher-education-preparation",name:"Preparação para ensino superior",domain:"Intelectual",amount:4}],storyEffects:{milestone:"adult-transition",flags:{path:"ensino superior"}},duration:{months:3}}),
@@ -268,11 +268,68 @@ function milestoneScene(life) {
   return { chapter: milestone.chapter, title: milestone.title, paragraphs: milestone.paragraphs, choices: milestone.choices(life, person) };
 }
 
+// Rotina escolar persistente: matrícula, série, desempenho e frequência.
+function schoolScene(life) {
+  const school = life.school;
+  if (!school?.enrolled || life.age < 6 || life.age >= 18) return null;
+  const highSchool = life.age >= 15;
+  const gradeName = highSchool
+    ? `${Math.min(3, Math.max(1, school.grade - 9))}º ano do ensino médio`
+    : `${Math.min(9, Math.max(1, school.grade))}º ano do ensino fundamental`;
+  const performance = school.performance ?? 60;
+  const attendance = school.attendance ?? 90;
+  const low = performance < 42 || attendance < 65;
+  const high = performance >= 78 && attendance >= 85;
+  let title, paragraphs, choices;
+  if (low) {
+    title = performance < 42 ? "As matérias estão ficando para trás" : "As faltas começam a pesar";
+    paragraphs = [
+      `Você está no ${gradeName}. Algumas dificuldades estão se acumulando e já aparecem no seu desempenho escolar.`,
+      performance < 42 ? "As notas baixas mostram que alguma coisa precisa mudar. Pode ser falta de base, dificuldade de concentração, pouco apoio ou uma rotina que não está funcionando." : "A frequência caiu e acompanhar o conteúdo ficou mais difícil. A escola começa a cobrar uma presença mais regular.",
+      "Ainda há tempo para reagir, mas ignorar o problema pode comprometer sua passagem de ano."
+    ];
+    choices = [
+      choice({id:"school-recovery-study",label:"Montar uma rotina de recuperação e estudar um pouco todos os dias",consequence:"Você passa a enfrentar as dificuldades por partes. O progresso exige constância, mas suas chances de recuperar o conteúdo aumentam.",memory:"Começar a recuperar o desempenho escolar",effects:{discipline:2,intelligence:1},practice:[{id:"school-learning",name:"Aprendizagem escolar",domain:"Intelectual",amount:5}],schoolEffects:{performance:12,attendance:4,motivation:5},duration:{months:2}}),
+      choice({id:"school-recovery-help",label:"Conversar com um professor ou responsável e pedir apoio",consequence:"Você deixa de tentar resolver tudo sozinho. O apoio pode ajudar a identificar a dificuldade e organizar uma recuperação.",memory:"Pedir apoio para melhorar na escola",effects:{confidence:1,resilience:2},schoolEffects:{performance:8,attendance:2,motivation:8},duration:{months:2}}),
+      choice({id:"school-recovery-ignore",label:"Tentar seguir normalmente sem mudar sua rotina",consequence:"Você evita lidar com a pressão agora, mas as dificuldades podem continuar se acumulando.",memory:"Adiar os problemas escolares",effects:{resilience:1},schoolEffects:{performance:-5,motivation:-4},duration:{months:2}})
+    ];
+  } else if (high) {
+    title = "Você está encontrando seu ritmo na escola";
+    paragraphs = [
+      `No ${gradeName}, seu desempenho está consistente e a frequência acompanha a rotina.`,
+      "Isso não significa que tudo seja fácil. Algumas matérias ainda exigem esforço, mas você já encontrou maneiras de aprender e cumprir suas responsabilidades.",
+      "Você pode aprofundar um interesse, ampliar a convivência ou assumir um desafio maior."
+    ];
+    choices = [
+      choice({id:"school-advanced-study",label:"Se aprofundar na matéria de que mais gosta",consequence:"Você vai além do conteúdo obrigatório e começa a desenvolver um interesse mais sólido por uma área.",memory:"Aprofundar um interesse escolar",effects:{intelligence:2,curiosity:2},practice:[{id:"school-specialization",name:"Aprofundamento acadêmico",domain:"Intelectual",amount:5}],schoolEffects:{performance:4,motivation:5},duration:{months:3}}),
+      choice({id:"school-peer-support",label:"Ajudar um colega que está com dificuldade",consequence:"Explicar um assunto faz você organizar melhor o próprio conhecimento e fortalece uma relação de confiança.",memory:"Ajudar alguém a aprender",effects:{empathy:1,sociability:1},relationshipEffects:(life.characters??[]).filter(p=>p.alive&&p.role==="colega").slice(0,1).map(p=>({characterId:p.id,effects:{closeness:3,trust:2}})),schoolEffects:{performance:2,motivation:3},duration:{months:2}}),
+      choice({id:"school-club",label:"Participar de um projeto, clube ou atividade extracurricular",consequence:"A escola passa a ser também um espaço para experimentar interesses e conhecer pessoas com afinidades parecidas.",memory:"Participar de uma atividade extracurricular",effects:{creativity:1,sociability:2},practice:[{id:"extracurricular",name:"Atividades extracurriculares",domain:"Social",amount:4}],schoolEffects:{motivation:4},duration:{months:3}})
+    ];
+  } else {
+    title = highSchool ? "A rotina do ensino médio" : "Um período comum na escola";
+    paragraphs = [
+      `Você está no ${gradeName}. As aulas, tarefas e avaliações já fazem parte da sua rotina.`,
+      "Há matérias em que você se sente mais seguro e outras que exigem mais dedicação. As relações com colegas e professores também influenciam como você vive essa etapa.",
+      `Seu desempenho atual está em ${performance}/100 e sua frequência em ${attendance}/100. Esses indicadores mudam conforme suas decisões.`
+    ];
+    choices = [
+      choice({id:"school-homework",label:"Priorizar tarefas e revisar o conteúdo das aulas",consequence:"Você consolida o que aprendeu e desenvolve uma rotina de estudo. O resultado aparece aos poucos, não de uma hora para outra.",memory:"Dedicar tempo às tarefas escolares",effects:{intelligence:1,discipline:2},practice:[{id:"school-learning",name:"Aprendizagem escolar",domain:"Intelectual",amount:4}],schoolEffects:{performance:7,attendance:1,motivation:2},duration:{months:2}}),
+      choice({id:"school-friends",label:"Passar o intervalo com colegas e fortalecer amizades",consequence:"A convivência ajuda a construir vínculos e torna a escola mais acolhedora, embora nem sempre seja simples lidar com grupos.",memory:"Fortalecer amizades na escola",effects:{sociability:2},schoolEffects:{motivation:2},duration:{months:2}}),
+      choice({id:"school-activity",label:"Experimentar uma atividade ou projeto da escola",consequence:"Você descobre um interesse que não aparece necessariamente nas matérias tradicionais.",memory:"Experimentar uma atividade escolar",effects:{curiosity:1,creativity:1},practice:[{id:"school-projects",name:"Projetos escolares",domain:"Criativo",amount:4}],schoolEffects:{motivation:3,performance:2},duration:{months:3}}),
+      choice({id:"school-rest",label:"Organizar melhor o descanso para não se sobrecarregar",consequence:"Você tenta equilibrar estudo, sono e lazer. Uma rotina sustentável também faz parte de aprender.",memory:"Equilibrar escola e descanso",effects:{health:1,resilience:1},schoolEffects:{attendance:2,motivation:3},duration:{months:2}})
+    ];
+  }
+  return {chapter:highSchool?"ENSINO MÉDIO":"ENSINO FUNDAMENTAL",title,paragraphs,choices};
+}
+
 // Cada decisão avança para um momento narrativo diferente dentro da mesma
 // fase da vida. O ciclo é determinístico e não depende de aleatoriedade.
 export function getScene(life) {
   const milestone = milestoneScene(life);
   if (milestone) return milestone;
+  if (life.pendingEvent && !life.pendingEvent.resolved) return buildScene(life);
+  const school = schoolScene(life);
+  if (school) return school;
   const scene = buildScene(life);
   if (!scene || !scene.choices?.length || scene.chapter === "EPÍLOGO") return scene;
   const index = Math.max(0, life.sceneIndex ?? 0);
