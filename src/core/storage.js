@@ -11,7 +11,7 @@ function enrichLife(parsed) {
  const world=parsed.world?.genre?parsed.world:createWorld(baseOrigin);
  const identity=parsed.identity?.species?parsed.identity:generateIdentity(world);
  return {...parsed,schemaVersion:5,world,identity,species:parsed.species??identity.species,appearance:parsed.appearance??identity.appearance,power:parsed.power??identity.power,
-  location:parsed.location?.city?parsed.location:world.location,
+  location:world.rules?.realistic?(parsed.location?.city?parsed.location:world.location):world.location,
   origin:{...origin,city:origin.city??baseOrigin.city,state:origin.state??baseOrigin.state},
   attributes:parsed.attributes??createAttributes(),personality:parsed.personality??createPersonality(),
   time:parsed.time??{month:0,day:1,elapsedDays:0},characters:Array.isArray(parsed.characters)?parsed.characters:[],
