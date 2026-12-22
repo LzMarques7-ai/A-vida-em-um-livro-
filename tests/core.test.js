@@ -234,3 +234,27 @@ test("marcos atrasados não são perdidos quando uma escolha atravessa a idade p
   assert.notEqual(third.title, "Um lugar novo para descobrir");
   assert.notEqual(third.title, "O primeiro dia de aula");
 });
+
+
+test("sistema escolar mantém disciplinas, professores e colegas persistentes", () => {
+  const life = createLife("Alex", () => 0.5);
+  assert.equal(life.school.subjects.length, 7);
+  assert.ok(life.school.teachers.length >= 3);
+  assert.equal(life.school.classmates.length, 5);
+  const before = life.school.classmates[0].id;
+  const enrolled = applyChoice({ ...life, age: 6 }, { id: "enroll", label: "Matricular", schoolEffects: { enroll: true, grade: 1, performance: 65, attendance: 95, motivation: 70 } }, () => 0.99);
+  assert.equal(enrolled.school.enrolled, true);
+  assert.equal(enrolled.school.classmates[0].id, before);
+  assert.equal(enrolled.school.subjects.length, 7);
+});
+
+test("aprovação escolar depende de desempenho e frequência", () => {
+  const life = { ...createLife("Alex", () => 0.5), age: 8, currentYear: 2030, school: { ...createLife("Bia", () => 0.5).school, enrolled: true, grade: 3, performance: 80, attendance: 90, motivation: 70, progressMonths: 0, subjects: createLife("Caio", () => 0.5).school.subjects.map(subject => ({ ...subject, grade: 80 })) } };
+  const passed = applyChoice(life, { id: "school-year", label: "Concluir ano letivo", duration: { months: 12 } }, () => 0.99);
+  assert.equal(passed.school.grade, 4);
+  assert.equal(passed.school.exams.at(-1).passed, true);
+  const failedLife = { ...life, school: { ...life.school, attendance: 50, progressMonths: 0 } };
+  const failed = applyChoice(failedLife, { id: "school-fail", label: "Concluir ano letivo", duration: { months: 12 } }, () => 0.99);
+  assert.equal(failed.school.grade, 3);
+  assert.equal(failed.school.exams.at(-1).passed, false);
+});
