@@ -8,6 +8,7 @@ import { advanceTime } from "./time.js";
 import { advanceWorld } from "./world.js";
 import { trainPower } from "./universe.js";
 import { rollLifeEvent, resolveEvent } from "./events.js";
+import { advanceSimulation } from "./simulation.js";
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function createId(prefix = "entry") {
@@ -77,6 +78,8 @@ export function applyChoice(life, choice, random = Math.random) {
     timed.school.history = [...(timed.school.history ?? []), { year: timed.currentYear, age: timed.age, type: "progressão anual", grade: timed.school.grade }].slice(-80);
   }
   timed.world = advanceWorld(timed.world, timed.currentYear - next.currentYear, random);
+  const integrated = advanceSimulation(next, timed, choice.duration ?? { months: 1 }, random);
+  Object.assign(timed, integrated);
   timed.sceneIndex = (next.sceneIndex ?? 0) + 1;
   timed.chapter = Math.floor(timed.sceneIndex / 4) + 1;
   if (!choice.eventResolution) timed.pendingEvent = rollLifeEvent(timed, random);
