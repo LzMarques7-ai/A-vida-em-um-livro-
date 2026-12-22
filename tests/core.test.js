@@ -24,7 +24,7 @@ test("efeitos de atributos ignoram chaves desconhecidas e limitam valores", () =
 
 test("cria vida com sistemas de personagem separados", () => {
   const life = createLife("Alex");
-  assert.equal(life.schemaVersion, 2);
+  assert.equal(life.schemaVersion, 3);
   assert.equal(life.name, "Alex");
   assert.equal(life.personality.traits.openness >= 0, true);
   assert.deepEqual(life.skills, []);
