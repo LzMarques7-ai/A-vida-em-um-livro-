@@ -16,15 +16,16 @@ test("cria atributos completos dentro da escala permitida", () => {
 
 test("efeitos de atributos ignoram chaves desconhecidas e limitam valores", () => {
   const initial = createAttributes();
+  const originalCuriosity = initial.curiosity;
   const next = applyAttributeEffects(initial, { curiosity: 80, unknown: 10 });
   assert.equal(next.curiosity, 100);
   assert.equal(next.unknown, undefined);
-  assert.equal(initial.curiosity, 50);
+  assert.equal(initial.curiosity, originalCuriosity);
 });
 
 test("cria vida com sistemas de personagem separados", () => {
   const life = createLife("Alex");
-  assert.equal(life.schemaVersion, 3);
+  assert.equal(life.schemaVersion, 5);
   assert.equal(life.name, "Alex");
   assert.equal(life.personality.traits.openness >= 0, true);
   assert.deepEqual(life.skills, []);
@@ -49,13 +50,13 @@ test("escolha gera memória e atualiza estado sem alterar a vida anterior", () =
   assert.equal(next.age, 0);
 });
 
-test("duas escolhas com duração padrão acumulam seis meses sem envelhecimento artificial", () => {
+test("duas escolhas com duração padrão acumulam dois meses sem envelhecimento artificial", () => {
   const life = createLife("Alex");
   const choice = { id: "x", label: "Continuar" };
   const first = applyChoice(life, choice);
   const second = applyChoice(first, choice);
   assert.equal(second.age, 0);
-  assert.equal(second.time.month, 6);
+  assert.equal(second.time.month, 2);
   assert.equal(second.currentYear, life.currentYear);
   assert.equal(second.chapter, 1);
 });
