@@ -5,6 +5,7 @@ import { createLife } from "../src/core/generation.js";
 import { applyChoice } from "../src/core/state.js";
 import { createSkill, improveSkill } from "../src/core/skills.js";
 import { createKnowledge, addKnowledge } from "../src/core/knowledge.js";
+import { rollLifeEvent } from "../src/core/events.js";
 
 test("cria atributos completos dentro da escala permitida", () => {
   const attributes = createAttributes({ health: 120, curiosity: -10 });
@@ -102,4 +103,23 @@ test("escolha pode registrar conhecimento aprendido", () => {
   assert.equal(next.knowledge.length, 1);
   assert.equal(next.knowledge[0].name, "Botânica básica");
   assert.ok(next.knowledge[0].acquiredAt);
+});
+
+test("acontecimentos emergentes dependem do contexto e oferecem escolhas reais", () => {
+  const life = createLife("Alex", () => 0.5);
+  const event = rollLifeEvent(life, () => 0);
+  assert.ok(event);
+  assert.ok(event.title);
+  assert.ok(event.description);
+  assert.ok(event.consequences.length >= 2);
+  assert.ok(event.consequences.every(choice => choice.eventResolution));
+});
+
+test("escolher durante um acontecimento registra a resolução e limpa o evento pendente", () => {
+  const life = createLife("Alex", () => 0.5);
+  const event = rollLifeEvent(life, () => 0);
+  const pending = { ...life, pendingEvent: event };
+  const next = applyChoice(pending, event.consequences[0], () => 0.9);
+  assert.equal(next.pendingEvent, null);
+  assert.ok(next.events.some(item => item.resolved && item.choiceId === event.consequences[0].id));
 });
