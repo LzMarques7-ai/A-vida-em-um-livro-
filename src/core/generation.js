@@ -28,6 +28,6 @@ export function createLife(name,random=Math.random){
  return {schemaVersion:5,id:createId(),name:cleanName,birthYear:origin.year,currentYear:origin.year,age:0,
  time:{month:0,day:1,elapsedDays:0},location:world.location,family:origin.family,household:origin.household,
  origin:{...context,city:origin.city,state:origin.state},world,identity,species:identity.species,appearance:identity.appearance,power:identity.power,
- characters,relationships,attributes,personality,skills:[],knowledge:[],memories:[],events:[],pendingEvent:null,story:{milestonesSeen:[],flags:{},history:[]},chapter:1,sceneIndex:0,status:"alive",ending:null,
+ characters,relationships,attributes,personality,skills:[],knowledge:[],memories:[],events:[],pendingEvent:null,story:{milestonesSeen:[],flags:{},history:[]},school:{enrolled:false,grade:0,performance:50,attendance:90,motivation:55,history:[]},chapter:1,sceneIndex:0,status:"alive",ending:null,
  biography:[],createdAt:timestamp,updatedAt:timestamp};
 }
