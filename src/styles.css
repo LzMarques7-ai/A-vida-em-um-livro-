@@ -423,3 +423,8 @@ button:focus-visible, a:focus-visible {
   .skill-stat strong { font-size:18px; }
   .skill-stat span { font-size:8px; }
 }
+
+.world-banner{display:grid;gap:7px;margin:0 0 30px;padding:17px 18px;border:1px solid var(--border);border-left:2px solid var(--accent);background:linear-gradient(120deg,rgba(200,167,123,.09),transparent 72%),var(--surface)}
+.world-banner-kicker{color:var(--accent);font:650 9px system-ui,sans-serif;letter-spacing:.18em}
+.world-banner-title{font-size:clamp(20px,5vw,27px);font-weight:450;letter-spacing:-.025em}
+.world-banner-detail{color:var(--muted);font:11px/1.6 system-ui,sans-serif}
