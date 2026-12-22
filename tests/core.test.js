@@ -219,3 +219,18 @@ test("a progressão anual avança série sem perder o histórico escolar", () =>
   assert.equal(next.school.grade, 4);
   assert.equal(next.school.history.at(-1).type, "progressão anual");
 });
+
+
+test("marcos atrasados não são perdidos quando uma escolha atravessa a idade prevista", () => {
+  const base = createLife("Alex", () => 0.5);
+  const skipped = { ...base, age: 6, story: { milestonesSeen: [], flags: {}, history: [] } };
+  const first = getScene(skipped);
+  assert.equal(first.title, "Um lugar novo para descobrir");
+  const afterPreschool = applyChoice(skipped, first.choices[0], () => 0.99);
+  const second = getScene(afterPreschool);
+  assert.equal(second.title, "O primeiro dia de aula");
+  const afterSchoolEntry = applyChoice(afterPreschool, second.choices[0], () => 0.99);
+  const third = getScene(afterSchoolEntry);
+  assert.notEqual(third.title, "Um lugar novo para descobrir");
+  assert.notEqual(third.title, "O primeiro dia de aula");
+});
