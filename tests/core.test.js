@@ -189,3 +189,33 @@ test("escolha em marco escolar fica registrada e não reaparece", () => {
   assert.equal(next.story.flags.school, "participativo");
   assert.notEqual(getScene(next).title, "O primeiro dia de aula");
 });
+
+
+test("matrícula escolar cria rotina e decisões escolares persistentes", () => {
+  const life = { ...createLife("Alex", () => 0.5), age: 6, school: { enrolled: false, grade: 0, performance: 50, attendance: 90, motivation: 55, history: [] }, story: { milestonesSeen: ["preschool-entry"], flags: {}, history: [] } };
+  const entry = getScene(life);
+  const enrolled = applyChoice(life, entry.choices[0], () => 0.99);
+  assert.equal(enrolled.school.enrolled, true);
+  assert.equal(enrolled.school.grade, 1);
+  const schoolDay = getScene(enrolled);
+  assert.equal(schoolDay.chapter, "ENSINO FUNDAMENTAL");
+  const studied = applyChoice(enrolled, schoolDay.choices[0], () => 0.99);
+  assert.ok(studied.school.performance > enrolled.school.performance);
+  assert.ok(studied.school.history.length > enrolled.school.history.length);
+});
+
+test("desempenho escolar baixo altera a situação e oferece recuperação", () => {
+  const life = { ...createLife("Alex", () => 0.5), age: 9, school: { enrolled: true, grade: 4, performance: 25, attendance: 80, motivation: 30, history: [] }, story: { milestonesSeen: ["primary-school-entry"], flags: {}, history: [] } };
+  const scene = getScene(life);
+  assert.equal(scene.title, "As matérias estão ficando para trás");
+  assert.ok(scene.choices.some(item => item.id === "school-recovery-study"));
+  const next = applyChoice(life, scene.choices[0], () => 0.99);
+  assert.ok(next.school.performance > life.school.performance);
+});
+
+test("a progressão anual avança série sem perder o histórico escolar", () => {
+  const life = { ...createLife("Alex", () => 0.5), age: 8, currentYear: 2030, school: { enrolled: true, grade: 3, performance: 70, attendance: 90, motivation: 70, history: [] } };
+  const next = applyChoice(life, { id: "year-school", label: "Passar um ano", duration: { months: 12 } }, () => 0.99);
+  assert.equal(next.school.grade, 4);
+  assert.equal(next.school.history.at(-1).type, "progressão anual");
+});
