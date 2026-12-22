@@ -1,19 +1,11 @@
 // Motor integrado: cada avanço de tempo atualiza dimensões conectadas da vida.
+import { advanceEducation as progressEducation } from "./education.js";
 const clamp=(n,min=0,max=100)=>Math.max(min,Math.min(max,Math.round(n)));
 const clone=value=>JSON.parse(JSON.stringify(value));
 const stages=[{age:0,name:"Nascimento"},{age:3,name:"Primeira infância"},{age:6,name:"Infância"},{age:12,name:"Pré-adolescência"},{age:15,name:"Adolescência"},{age:18,name:"Vida adulta"},{age:30,name:"Vida adulta"},{age:60,name:"Maturidade"},{age:70,name:"Velhice"}];
 export function getLifeStage(age=0){return [...stages].reverse().find(item=>age>=item.age)?.name??"Nascimento";}
 function addRecord(list,record,limit=120){return [...(list??[]),record].slice(-limit);}
-function advanceEducation(life,months){
- const school={enrolled:false,grade:0,performance:50,attendance:90,motivation:55,history:[],...(life.school??{})};
- if(school.enrolled&&life.age>=6&&life.age<18&&months>0){
-  school.progressMonths=(school.progressMonths??0)+months;
-  while(school.progressMonths>=12&&school.grade<12){school.progressMonths-=12;school.grade++;school.history=addRecord(school.history,{year:life.currentYear,age:life.age,type:"progressão anual",grade:school.grade});}
-  school.performance=clamp(school.performance+(school.motivation>=60?1:-1)*Math.floor(months/3));
-  if(life.age>=18&&school.grade>=12)school.graduated=true;
- }
- return school;
-}
+function advanceEducation(life,months,random){ return progressEducation(life.school,life.age,life.currentYear,months,random); }
 function advanceEconomy(life,months){
  const economy={balance:0,income:0,expenses:0,debt:0,history:[],...(life.economy??{})};
  const career={status:"sem profissão",field:null,position:null,experience:0,education:null,...(life.career??{})};
@@ -58,7 +50,7 @@ export function advanceSimulation(previous,next,duration={},random=Math.random){
  const years=Math.max(0,next.currentYear-previous.currentYear);
  const base={...next};
  base.lifeStage=getLifeStage(base.age);
- base.school=advanceEducation(base,months);
+ base.school=advanceEducation(base,months,random);
  const financial=advanceEconomy(base,months);base.economy=financial.economy;base.career=financial.career;
  base.health=advanceHealth(base,months);
  const social=advanceSocialLife(base,years,random);
