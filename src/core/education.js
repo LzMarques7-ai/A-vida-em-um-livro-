@@ -28,7 +28,7 @@ export function applyEducationChoice(school,effects={},year=0,age=0,choiceId="")
 }
 
 export function advanceEducation(school,age,year,months=0,random=Math.random) {
-  const next={...createEducation(year,random),...school,subjects:(school?.subjects??[]).map(item=>({...item})),teachers:(school?.teachers??[]).map(item=>({...item})),classmates:(school?.classmates??[]).map(item=>({...item})),history:[...(school?.history??[])],exams:[...(school?.exams??[])]};
+  const next={enrolled:false,grade:0,performance:50,attendance:90,motivation:55,progressMonths:0,subjects:[],teachers:[],classmates:[],exams:[],history:[],status:"fora da escola",schoolName:"Escola da comunidade",startedYear:null,graduated:false,repeatedYears:0,...school,subjects:(school?.subjects??[]).map(item=>({...item})),teachers:(school?.teachers??[]).map(item=>({...item})),classmates:(school?.classmates??[]).map(item=>({...item})),history:[...(school?.history??[])],exams:[...(school?.exams??[])]};
   if(!next.enrolled||age<6||age>=18||months<=0)return next;
   next.progressMonths=(next.progressMonths??0)+months;
   while(next.progressMonths>=12&&next.grade<12){
@@ -40,6 +40,8 @@ export function advanceEducation(school,age,year,months=0,random=Math.random) {
     next.history=record(next.history,{year,age,type:exam.passed?"aprovação anual":"reprovação e recuperação",grade:next.grade,exam});
   }
   next.performance=clamp(next.subjects.reduce((sum,item)=>sum+item.grade,0)/(next.subjects.length||1));
+  const yearsElapsed=Math.floor(months/12);
+  if(yearsElapsed>0){next.classmates=next.classmates.map(person=>({...person,age:person.age+yearsElapsed}));next.teachers=next.teachers.map(person=>({...person,age:person.age+yearsElapsed}));}
   for(const subject of next.subjects)subject.grade=clamp(subject.grade+(next.motivation>=60?1:-1)*Math.floor(months/6));
   if(age>=18&&next.grade>=12){next.graduated=true;next.status="formado";}
   return next;
