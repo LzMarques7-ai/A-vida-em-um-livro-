@@ -372,3 +372,27 @@ button:focus-visible, a:focus-visible {
   font-size: 13px;
   line-height: 1.5;
 }
+
+
+/* Identidade temporal da narrativa */
+.life-timeline {
+  display: grid;
+  grid-template-columns: .9fr .8fr 1.3fr;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0 34px;
+  padding: 19px 0 17px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.timeline-date, .timeline-age, .timeline-place { display: grid; gap: 5px; min-width: 0; }
+.timeline-year { color: var(--accent); font-size: clamp(27px, 7vw, 39px); line-height: 1; letter-spacing: -.05em; }
+.timeline-age-value { color: var(--text); font-size: clamp(27px, 7vw, 39px); line-height: 1; letter-spacing: -.05em; }
+.timeline-caption { color: var(--subtle); font-family: system-ui, sans-serif; font-size: 8px; font-weight: 650; letter-spacing: .13em; }
+.timeline-place-value { overflow: hidden; color: var(--text); font-size: clamp(15px, 4vw, 20px); text-overflow: ellipsis; white-space: nowrap; }
+.story-chapter { margin-bottom: 15px; }
+.scene-title { margin-top: 0; }
+@media (max-width: 390px) {
+  .life-timeline { grid-template-columns: .85fr .75fr 1.2fr; gap: 7px; }
+  .timeline-caption { font-size: 7px; letter-spacing: .08em; }
+}
