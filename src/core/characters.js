@@ -44,7 +44,7 @@ export function generateFamily(birthYear,random=Math.random,context={}){
 export function advanceCharacters(characters,years=1,random=Math.random){
  return characters.map(person=>{
   if(!person.alive||years<=0)return person;
-  const next={...person,age:person.age+years,lastUpdatedYear:(person.lastUpdatedYear??0)+years,goals:(person.goals??[]).map(goal=>({...goal}))};
+  const next={...person,age:person.age+years,lastUpdatedYear:(person.lastUpdatedYear??person.bornYear??0)+years,goals:(person.goals??[]).map(goal=>({...goal}))};
   for(let year=0;year<years;year++){
    for(const goal of next.goals){if(goal.status==="ativo"){goal.progress=Math.min(100,goal.progress+5+Math.floor(random()*13));if(goal.progress===100)goal.status="concluído";}}
    if(random()<.45){const notes=["assumiu uma nova responsabilidade","conheceu alguém que ampliou seus horizontes","enfrentou uma dificuldade cotidiana","mudou de ideia sobre um objetivo","encontrou tempo para um interesse pessoal"];next.memories=[...(next.memories??[]),{year:(person.lastUpdatedYear??0)+year+1,text:`${person.name} ${pick(notes,random)}.`}].slice(-30);}
