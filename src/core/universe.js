@@ -6,9 +6,9 @@ export const WORLD_GENRES = [
 ["high-fantasy","Alta fantasia","fantasia",["human","elf","dwarf","dragonkin","fae","beastfolk"],["arcane","elemental","divine","spirit","summoning"],["continentes mágicos","reinos ancestrais"]],
 ["dark-fantasy","Fantasia sombria","fantasia",["human","orc","undead","demon","beastfolk"],["necromancy","curse","blood","spirit","pact"],["territórios amaldiçoados","reinos em ruína"]],
 ["oriental-fantasy","Fantasia oriental","fantasia",["human","dragonkin","spirit","beastfolk","fae"],["cultivation","qi","martial","spirit"],["dinastias","monastérios"]],
-["mythic","Mitológico","fantasia",["human","giant","fae","spirit","beastfolk"],["divine","cosmic","spirit","pact"],["domínios divinos","terras lendárias"]],
+["mythic","Mitológico","fantasia",["human","giant","fae","ghost","beastfolk"],["divine","cosmic","spirit","pact"],["domínios divinos","terras lendárias"]],
 ["supernatural","Sobrenatural","sobrenatural",["human","vampire","werefolk","ghost","demon"],["psychic","blood","curse","shadow","spirit"],["cidades veladas","sociedades secretas"]],
-["cosmic-horror","Horror cósmico","horror",["human","spirit","beastfolk","synthetic"],["cosmic","psychic","dimensional","curse"],["fronteiras desconhecidas","colônias isoladas"]],
+["cosmic-horror","Horror cósmico","horror",["human","ghost","beastfolk","synthetic"],["cosmic","psychic","dimensional","curse"],["fronteiras desconhecidas","colônias isoladas"]],
 ["gothic-horror","Horror gótico","horror",["human","vampire","undead","ghost"],["blood","necromancy","curse","pact"],["cidades antigas","vilarejos enevoados"]],
 ["post-apocalyptic","Pós-apocalíptico","distopia",["human","mutant","cyborg","beastfolk"],["mutation","adaptation","technology","symbiosis"],["zonas de ruína","assentamentos"]],
 ["dystopian","Distópico","distopia",["human","cyborg","mutant"],["technology","psychic","mutation"],["estados de vigilância","cidades segregadas"]],
@@ -20,10 +20,10 @@ export const WORLD_GENRES = [
 ["biopunk","Biopunk","ficcao",["human","mutant","cyborg","synthetic","plantfolk"],["genetic","mutation","symbiosis","adaptation"],["laboratórios vivos","cidades orgânicas"]],
 ["solarpunk","Solarpunk","ficcao",["human","synthetic","beastfolk","plantfolk"],["technology","symbiosis","adaptation","elemental"],["ecocidades","comunidades regenerativas"]],
 ["superhero","Super-heróis","superpoder",["human","mutant","alien","cyborg","beastfolk"],["mutation","psychic","cosmic","genetic","technology"],["metrópoles","cidades protegidas"]],
-["cultivation","Artes marciais e cultivação","fantasia",["human","beastfolk","dragonkin","spirit"],["cultivation","qi","martial","blood","spirit"],["seitas","reinos marciais"]],
+["cultivation","Artes marciais e cultivação","fantasia",["human","beastfolk","dragonkin","ghost"],["cultivation","qi","martial","blood","spirit"],["seitas","reinos marciais"]],
 ["monster-world","Mundo de monstros","fantasia",["beastfolk","dragonkin","mutant","plantfolk","giant"],["mutation","elemental","symbiosis","adaptation"],["ecossistemas selvagens","territórios de caça"]],
 ["exploration","Exploração e aventura","aventura",["human","elf","dwarf","alien","beastfolk","synthetic"],["rune","alchemy","technology","elemental"],["arquipélagos","fronteiras desconhecidas"]],
-["hybrid","Híbrido e autoral","hibrido",["human","elf","orc","alien","mutant","spirit","cyborg","beastfolk"],["arcane","technology","mutation","psychic","spirit"],["mundos em formação","civilizações singulares"]]
+["hybrid","Híbrido e autoral","hibrido",["human","elf","orc","alien","mutant","ghost","cyborg","beastfolk"],["arcane","technology","mutation","psychic","spirit"],["mundos em formação","civilizações singulares"]]
 ].map(([id,name,kind,species,systems,settings])=>({id,name,kind,species,systems,settings}));
 
 export const POWER_SYSTEMS = [
