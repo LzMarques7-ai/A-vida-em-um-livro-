@@ -19,6 +19,10 @@ export function applyChoice(life, choice, random = Math.random) {
     throw new TypeError("Não foi possível aplicar uma escolha inválida ou a uma vida encerrada.");
   }
   const next = clone(life);
+  next.story = next.story ?? { milestonesSeen: [], flags: {}, history: [] };
+  next.story.milestonesSeen = next.story.milestonesSeen ?? [];
+  next.story.flags = next.story.flags ?? {};
+  next.story.history = next.story.history ?? [];
   const memory = {
     id: createId("memory"), year: next.currentYear, age: next.age,
     title: choice.memory || choice.label,
@@ -39,6 +43,13 @@ export function applyChoice(life, choice, random = Math.random) {
   }
   for (const relation of choice.relationshipEffects ?? []) {
     next.relationships = changeRelationship(next.relationships, relation.characterId, relation.effects, memory);
+  }
+  if (choice.storyEffects) {
+    const effects = choice.storyEffects;
+    if (effects.milestone && !next.story.milestonesSeen.includes(effects.milestone)) next.story.milestonesSeen.push(effects.milestone);
+    if (effects.flags) next.story.flags = { ...next.story.flags, ...effects.flags };
+    next.story.history.push({ year: next.currentYear, age: next.age, choiceId: choice.id, milestone: effects.milestone ?? null });
+    next.story.history = next.story.history.slice(-100);
   }
   next.memories.push(memory);
   next.biography.push({ year: next.currentYear, age: next.age, text: choice.consequence ?? choice.label, category: choice.category ?? "experiência" });
