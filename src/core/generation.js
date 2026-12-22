@@ -28,7 +28,7 @@ export function createLife(name, random = Math.random) {
     family: origin.family, household: origin.household,
     world: createWorld(origin, random),
     characters, relationships,
-    attributes: createAttributes(), personality: createPersonality(random),
+    attributes: createAttributes({}, random), personality: createPersonality(random),
     skills: [], knowledge: [], memories: [], events: [],
     chapter: 1, sceneIndex: 0, status: "alive", ending: null,
     biography: [], createdAt: timestamp, updatedAt: timestamp
