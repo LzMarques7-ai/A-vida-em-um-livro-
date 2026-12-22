@@ -154,3 +154,18 @@ test("um ano de escolhas também avança o histórico do mundo", () => {
   assert.equal(next.world.year, initialWorldYear + 1);
   assert.ok(next.world.history.length > life.world.history.length);
 });
+
+test("as escolhas mudam de verdade entre cenas consecutivas da mesma idade", () => {
+  const life = createLife("Alex", () => 0.5);
+  const first = getScene(life);
+  const secondLife = applyChoice(life, first.choices[0], () => 0.99);
+  const second = getScene(secondLife);
+  const thirdLife = applyChoice(secondLife, second.choices[0], () => 0.99);
+  const third = getScene(thirdLife);
+
+  assert.equal(secondLife.age, 0);
+  assert.notDeepEqual(second.choices.map(item => item.label), first.choices.map(item => item.label));
+  assert.notDeepEqual(third.choices.map(item => item.label), second.choices.map(item => item.label));
+  assert.equal(secondLife.sceneIndex, 1);
+  assert.equal(thirdLife.sceneIndex, 2);
+});
