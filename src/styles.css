@@ -396,3 +396,30 @@ button:focus-visible, a:focus-visible {
   .life-timeline { grid-template-columns: .85fr .75fr 1.2fr; gap: 7px; }
   .timeline-caption { font-size: 7px; letter-spacing: .08em; }
 }
+
+
+/* Ficha editorial: habilidades e origem */
+.skill-card {
+  margin: 18px 0 24px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(135deg, rgba(200,167,123,.055), transparent 58%), var(--surface);
+}
+.skill-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.skill-card-title { color:var(--text); font-size:20px; letter-spacing:-.025em; }
+.skill-domain { flex:0 0 auto; padding:5px 8px; border:1px solid var(--border); color:var(--accent); font-family:system-ui,sans-serif; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+.skill-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:18px 0 12px; }
+.skill-stat { display:grid; gap:5px; padding:10px 8px; background:rgba(255,255,255,.025); }
+.skill-stat strong { color:var(--accent); font-size:20px; font-weight:450; font-variant-numeric:tabular-nums; }
+.skill-stat span { color:var(--subtle); font-family:system-ui,sans-serif; font-size:9px; line-height:1.4; }
+.skill-description { margin:14px 0; color:#c1bbb1; font-size:14px; line-height:1.65; }
+.skill-card .record-meta { margin-top:10px; }
+.skill-card .record-meta strong { color:var(--text); font-weight:600; }
+.profile-screen > .profile-section:first-of-type { margin-top:34px; }
+@media (max-width:360px) {
+  .skill-card { padding:15px 12px; }
+  .skill-stat { padding:8px 5px; }
+  .skill-stat strong { font-size:18px; }
+  .skill-stat span { font-size:8px; }
+}
