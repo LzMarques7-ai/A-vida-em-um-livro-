@@ -7,7 +7,7 @@ export const ARCHIVE_KEY = "a-vida-em-um-livro:archive:v1";
 export function loadLife() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-    if (!parsed || ![1,2,3].includes(parsed.schemaVersion)) return null;
+    if (!parsed || ![1,2,3,4].includes(parsed.schemaVersion)) return null;
     if (parsed.schemaVersion < 3) {
       const migrated = { ...parsed, schemaVersion:3,
         attributes:createAttributes(parsed.attributes), personality:parsed.personality ?? createPersonality(),
