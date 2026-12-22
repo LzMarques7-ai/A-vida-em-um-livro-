@@ -5,7 +5,7 @@ export const WORLD_GENRES = [
 ["medieval-fantasy","Fantasia medieval","fantasia",["human","elf","dwarf","orc","halfling","fae"],["arcane","elemental","rune","divine","alchemy"],["reinos feudais","cidades muradas"]],
 ["high-fantasy","Alta fantasia","fantasia",["human","elf","dwarf","dragonkin","fae","beastfolk"],["arcane","elemental","divine","spirit","summoning"],["continentes mágicos","reinos ancestrais"]],
 ["dark-fantasy","Fantasia sombria","fantasia",["human","orc","undead","demon","beastfolk"],["necromancy","curse","blood","spirit","pact"],["territórios amaldiçoados","reinos em ruína"]],
-["oriental-fantasy","Fantasia oriental","fantasia",["human","dragonkin","spirit","beastfolk","fae"],["cultivation","qi","martial","spirit"],["dinastias","monastérios"]],
+["oriental-fantasy","Fantasia oriental","fantasia",["human","dragonkin","ghost","beastfolk","fae"],["cultivation","qi","martial","spirit"],["dinastias","monastérios"]],
 ["mythic","Mitológico","fantasia",["human","giant","fae","ghost","beastfolk"],["divine","cosmic","spirit","pact"],["domínios divinos","terras lendárias"]],
 ["supernatural","Sobrenatural","sobrenatural",["human","vampire","werefolk","ghost","demon"],["psychic","blood","curse","shadow","spirit"],["cidades veladas","sociedades secretas"]],
 ["cosmic-horror","Horror cósmico","horror",["human","ghost","beastfolk","synthetic"],["cosmic","psychic","dimensional","curse"],["fronteiras desconhecidas","colônias isoladas"]],
