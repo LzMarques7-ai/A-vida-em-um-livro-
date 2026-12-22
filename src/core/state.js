@@ -44,8 +44,9 @@ export function applyChoice(life, choice, random = Math.random) {
   next.biography.push({ year: next.currentYear, age: next.age, text: choice.consequence ?? choice.label, category: choice.category ?? "experiência" });
   const timed = advanceTime(next, choice.duration ?? { months: 1 });
   timed.characters = advanceCharacters(timed.characters, timed.currentYear - next.currentYear);
-  timed.world = { ...timed.world, year: timed.currentYear };
-  timed.sceneIndex += 1;
+  timed.world = advanceWorld(timed.world, timed.currentYear - next.currentYear, random);
+  timed.sceneIndex = (next.sceneIndex ?? 0) + 1;
+  timed.chapter = Math.floor(timed.sceneIndex / 4) + 1;
   if (!choice.eventResolution) timed.pendingEvent = rollLifeEvent(timed, random);
   timed.updatedAt = date;
   return timed;
