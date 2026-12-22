@@ -25,7 +25,7 @@ export function createLife(name,random=Math.random){
  const context=origin.context,attributes=createAttributes({},random),personality=createPersonality(random);
  const environmentalInfluence={openness:context.resources>65?3:-2,sensitivity:context.stability<40?4:0,sociability:context.structure==="extended"?5:0,persistence:context.pressure==="rotina puxada"?3:0,empathy:context.structure==="extended"?3:1};
  for(const [key,amount] of Object.entries(environmentalInfluence))personality.traits[key]=Math.max(0,Math.min(100,personality.traits[key]+amount));
- return {schemaVersion:4,id:createId(),name:cleanName,birthYear:origin.year,currentYear:origin.year,age:0,
+ return {schemaVersion:5,id:createId(),name:cleanName,birthYear:origin.year,currentYear:origin.year,age:0,
  time:{month:0,day:1,elapsedDays:0},location:world.location,family:origin.family,household:origin.household,
  origin:{...context,city:origin.city,state:origin.state},world,identity,species:identity.species,appearance:identity.appearance,power:identity.power,
  characters,relationships,attributes,personality,skills:[],knowledge:[],memories:[],events:[],chapter:1,sceneIndex:0,status:"alive",ending:null,
