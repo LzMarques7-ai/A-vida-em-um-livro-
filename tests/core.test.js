@@ -6,6 +6,8 @@ import { applyChoice } from "../src/core/state.js";
 import { createSkill, improveSkill } from "../src/core/skills.js";
 import { createKnowledge, addKnowledge } from "../src/core/knowledge.js";
 import { rollLifeEvent } from "../src/core/events.js";
+import { advanceTime } from "../src/core/time.js";
+import { getScene } from "../src/core/narrative.js";
 
 test("cria atributos completos dentro da escala permitida", () => {
   const attributes = createAttributes({ health: 120, curiosity: -10 });
@@ -122,4 +124,33 @@ test("escolher durante um acontecimento registra a resolução e limpa o evento 
   const next = applyChoice(pending, event.consequences[0], () => 0.9);
   assert.equal(next.pendingEvent, null);
   assert.ok(next.events.some(item => item.resolved && item.choiceId === event.consequences[0].id));
+});
+
+test("calendário mantém dias dentro do mês e avança o ano corretamente", () => {
+  const life = createLife("Alex", () => 0.5);
+  const next = advanceTime(life, { months: 11, days: 35 });
+  assert.equal(next.time.month, 0);
+  assert.equal(next.time.day, 6);
+  assert.equal(next.age, 1);
+  assert.equal(next.currentYear, life.currentYear + 1);
+  assert.equal(next.time.elapsedDays, 365);
+});
+
+test("a narrativa incorpora a memória anterior e progride entre cenas", () => {
+  const life = createLife("Alex", () => 0.5);
+  const first = getScene(life);
+  const progressed = applyChoice(life, first.choices[0], () => 0.99);
+  const second = getScene(progressed);
+  assert.notEqual(second.title, first.title);
+  assert.ok(second.paragraphs.some(paragraph => paragraph.includes(first.choices[0].memory)));
+  assert.equal(progressed.sceneIndex, 1);
+});
+
+test("um ano de escolhas também avança o histórico do mundo", () => {
+  const life = createLife("Alex", () => 0.5);
+  const initialWorldYear = life.world.year;
+  const next = applyChoice(life, { id: "year", label: "Viver um ano", duration: { months: 12 } }, () => 0.99);
+  assert.equal(next.age, 1);
+  assert.equal(next.world.year, initialWorldYear + 1);
+  assert.ok(next.world.history.length > life.world.history.length);
 });
