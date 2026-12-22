@@ -45,6 +45,17 @@ export function applyChoice(life, choice, random = Math.random) {
   for (const relation of choice.relationshipEffects ?? []) {
     next.relationships = changeRelationship(next.relationships, relation.characterId, relation.effects, memory);
   }
+  if (choice.careerEffects) {
+    next.career = { status:"sem profissão", experience:0, ...(next.career??{}), ...choice.careerEffects };
+  }
+  if (choice.economyEffects) {
+    next.economy = { balance:0, income:0, expenses:0, debt:0, history:[], ...(next.economy??{}) };
+    for (const key of ["balance","income","expenses","debt"]) if (choice.economyEffects[key] !== undefined) next.economy[key] = Math.max(0, (next.economy[key]??0) + choice.economyEffects[key]);
+  }
+  if (choice.healthEffects) {
+    next.health = { energy:70, stress:20, illnesses:[], history:[], ...(next.health??{}) };
+    for (const key of ["energy","stress"]) if (choice.healthEffects[key] !== undefined) next.health[key] = Math.max(0,Math.min(100,(next.health[key]??0)+choice.healthEffects[key]));
+  }
   if (choice.schoolEffects) {
     const effects = choice.schoolEffects;
     next.school = next.school ?? { enrolled: false, grade: 0, performance: 50, attendance: 90, motivation: 55, history: [] };
@@ -71,12 +82,6 @@ export function applyChoice(life, choice, random = Math.random) {
   next.biography.push({ year: next.currentYear, age: next.age, text: choice.consequence ?? choice.label, category: choice.category ?? "experiência" });
   const timed = advanceTime(next, choice.duration ?? { months: 1 });
   timed.characters = advanceCharacters(timed.characters, timed.currentYear - next.currentYear);
-  if (timed.school?.enrolled && timed.currentYear > next.currentYear) {
-    const yearsPassed = timed.currentYear - next.currentYear;
-    timed.school.grade = Math.min(12, (timed.school.grade ?? 1) + yearsPassed);
-    timed.school.performance = Math.max(0, Math.min(100, (timed.school.performance ?? 55) + (timed.school.motivation >= 60 ? 2 : -2) * yearsPassed));
-    timed.school.history = [...(timed.school.history ?? []), { year: timed.currentYear, age: timed.age, type: "progressão anual", grade: timed.school.grade }].slice(-80);
-  }
   timed.world = advanceWorld(timed.world, timed.currentYear - next.currentYear, random);
   const integrated = advanceSimulation(next, timed, choice.duration ?? { months: 1 }, random);
   Object.assign(timed, integrated);
