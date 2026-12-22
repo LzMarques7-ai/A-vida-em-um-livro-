@@ -3,7 +3,7 @@ function familyChoice(life, person, label, consequence, effects, relationshipEff
   return choice({ id: `family-${person.id}-${label.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`, label, consequence,
     memory: label, effects, relationshipEffects: [{ characterId: person.id, effects: relationshipEffects }] });
 }
-export function getScene(life) {
+function buildScene(life) {
   if (life.pendingEvent && !life.pendingEvent.resolved) return {
     chapter: "ACONTECIMENTO", title: life.pendingEvent.title,
     paragraphs: [life.pendingEvent.description, "O que você fizer agora não precisa definir toda a sua vida, mas pode mudar a maneira como este momento será lembrado."],
@@ -86,5 +86,26 @@ export function getScene(life) {
       choice({id:"community",label:"Se envolver mais com a comunidade",consequence:"Sua rotina passa a incluir pessoas e problemas que vão além do círculo imediato.",memory:"Fazer parte de algo maior",effects:{sociability:1,empathy:1},duration:{months:6}}),
       choice({id:"personal",label:"Retomar um interesse deixado de lado",consequence:"Você descobre que algumas vontades podem esperar anos sem desaparecer completamente.",memory:"Uma vontade reencontrada",effects:{creativity:1,curiosity:1},duration:{months:3}})
     ]
+  };
+}
+
+
+// Cada decisão deixa a próxima página diferente: a cena recorda o que acabou
+// de acontecer e a ordem das possibilidades muda conforme a trajetória.
+export function getScene(life) {
+  const scene = buildScene(life);
+  if (!scene || !scene.choices?.length || scene.chapter === "EPÍLOGO") return scene;
+  const index = Math.max(0, life.sceneIndex ?? 0);
+  const offset = index % scene.choices.length;
+  const choices = [...scene.choices.slice(offset), ...scene.choices.slice(0, offset)];
+  const previous = (life.memories ?? []).at(-1);
+  const passage = previous
+    ? `Depois de “${previous.title ?? previous.description}”, o cotidiano não parece exatamente igual. O que aconteceu passa a fazer parte da maneira como você enfrenta este novo momento.`
+    : "Ainda não existe uma história anterior para orientar suas decisões. Este é o começo.";
+  return {
+    ...scene,
+    title: index === 0 ? scene.title : `${scene.title} · momento ${index + 1}`,
+    paragraphs: [...scene.paragraphs, passage],
+    choices
   };
 }
