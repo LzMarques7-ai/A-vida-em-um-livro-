@@ -9,7 +9,7 @@ export function renderProfile(container,life,onBack,onArchive=()=>{}){
   const s=el("section","profile-screen");
   const hero=el("header","profile-hero");
   hero.append(el("p","eyebrow","ARQUIVO PESSOAL"),el("h1","profile-name",life.name));
-  hero.append(el("p","profile-subtitle",`${life.age} anos · ${life.location?.city??life.world?.setting??"origem desconhecida"} · ${life.currentYear}`));
+  hero.append(el("p","profile-subtitle",`${life.lifeStage??"Nascimento"} · ${life.age} anos · ${life.location?.city??life.world?.setting??"origem desconhecida"} · ${life.currentYear}`));
   const summary=el("div","profile-summary");
   for(const [value,label] of [[String(life.age),"IDADE"],[String(life.currentYear),"ANO ATUAL"],[String(life.memories?.length??0),"MEMÓRIAS"],[String(life.characters?.filter(p=>p.alive).length??0),"PESSOAS"]]){
     const stat=el("div","profile-summary-stat");stat.append(el("strong","",value),el("span","",label));summary.append(stat);
@@ -47,7 +47,12 @@ export function renderProfile(container,life,onBack,onArchive=()=>{}){
   else world.append(el("p","profile-context","Nenhum sistema de poder foi identificado nesta vida."));
   s.append(world);
 
-  const people=section("03","Pessoas importantes","Quem faz parte da sua história e como os vínculos estão hoje.");
+  const lifeSystems=section("03","Vida cotidiana","Educação, trabalho, recursos e saúde evoluem junto com o tempo.");
+  const systemFacts=[["Etapa de vida",life.lifeStage??"Nascimento"],["Escolaridade",life.school?.graduated?"Ensino médio concluído":life.school?.enrolled?String(life.school.grade)+"º ano":"Não matriculado"],["Trabalho",life.career?.position??life.career?.status??"Sem profissão"],["Renda mensal","R$ "+Number(life.economy?.income??0).toLocaleString("pt-BR")],["Saldo","R$ "+Number(life.economy?.balance??0).toLocaleString("pt-BR")],["Dívida","R$ "+Number(life.economy?.debt??0).toLocaleString("pt-BR")],["Energia",String(life.health?.energy??70)+"/100"],["Estresse",String(life.health?.stress??20)+"/100"]];
+  const systemList=el("dl","profile-facts");for(const [label,value] of systemFacts)systemList.append(el("dt","",label),el("dd","",value));lifeSystems.append(systemList);
+  for(const item of (life.timeline??[]).slice(-12).reverse())lifeSystems.append(el("p","record-meta",String(item.year)+" · "+item.age+" anos · "+item.stage+": "+item.summary));s.append(lifeSystems);
+
+  const people=section("04","Pessoas importantes","Quem faz parte da sua história e como os vínculos estão hoje.");
   for(const p of life.characters??[]){
     const rel=(life.relationships??[]).find(x=>x.characterId===p.id);
     const entry=el("article","profile-person");
@@ -60,7 +65,7 @@ export function renderProfile(container,life,onBack,onArchive=()=>{}){
   if(!life.characters?.length)people.append(el("p","empty-record","Ainda não há pessoas registradas."));
   s.append(people);
 
-  const attrs=section("04","Condição e personalidade","Características atuais — não são rótulos definitivos.");
+  const attrs=section("05","Condição e personalidade","Características atuais — não são rótulos definitivos.");
   const grid=el("div","profile-meter-grid");
   for(const [key,definition] of Object.entries(ATTRIBUTE_DEFINITIONS))grid.append(meter(definition.label,life.attributes?.[key]??50,definition.description));
   attrs.append(grid);
@@ -69,7 +74,7 @@ export function renderProfile(container,life,onBack,onArchive=()=>{}){
   for(const [key,definition] of Object.entries(PERSONALITY_TRAITS))traits.append(meter(definition.label,life.personality?.traits?.[key]??50,definition.description));
   attrs.append(traits);s.append(attrs);
 
-  const skills=section("05","Habilidades e conhecimentos","O que foi desenvolvido, aprendido ou descoberto.");
+  const skills=section("06","Habilidades e conhecimentos","O que foi desenvolvido, aprendido ou descoberto.");
   if(life.skills?.length){
     for(const skill of life.skills){
       const card=el("article","skill-card");card.append(el("div","skill-card-title",skill.name),el("p","record-meta",skill.domain));
@@ -82,7 +87,7 @@ export function renderProfile(container,life,onBack,onArchive=()=>{}){
   else skills.append(el("p","empty-record","Nenhum conhecimento registrado ainda."));
   s.append(skills);
 
-  const history=section("06","Memórias e trajetória","Momentos que ficaram registrados nesta vida.");
+  const history=section("07","Memórias e trajetória","Momentos que ficaram registrados nesta vida.");
   const records=[...(life.memories??[])].reverse();
   if(records.length)for(const item of records.slice(0,40)){
     const entry=el("article","profile-memory");entry.append(el("span","profile-memory-date",`${item.year??life.currentYear} · ${item.age??life.age} anos`),el("strong","",item.title??item.description??"Memória"),el("p","",item.description??""));history.append(entry);
