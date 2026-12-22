@@ -28,6 +28,34 @@ function buildScene(life) {
     ];
     return {chapter:stage,title:"Uma existência em "+(life.world.genre??"um mundo desconhecido"),paragraphs:[life.name+" nasceu em "+(life.world.setting??"um lugar ainda sem nome")+", em um universo de "+(life.world.genre??"natureza desconhecida")+".", "Sua espécie é "+(life.species?.name??"desconhecida")+". "+(system?"Este mundo possui o sistema "+system+", mas suas regras, custos e limites ainda precisam ser descobertos.":"Nenhum sistema de poder foi associado a você nesta geração."), "A cultura, as condições de vida e as relações ao seu redor vão influenciar o que você poderá aprender e se tornar."],choices:options};
   }
+  if (life.age === 0) return {
+    chapter:"PRIMEIROS MESES",
+    title:"Tudo ainda é novidade",
+    paragraphs:[
+      "Os dias são feitos de sensações que você ainda não sabe nomear: luz, sons, fome, aconchego e a presença de quem se aproxima.",
+      life.household ?? "A casa começa a reconhecer seus horários e suas necessidades.",
+      "Você ainda depende completamente das pessoas ao redor. Por enquanto, sua maneira de responder ao mundo acontece em gestos pequenos."
+    ],
+    choices:[
+      choice({id:"infant-comfort",label:"Procurar aconchego quando alguém se aproxima",consequence:"O contato e a repetição ajudam a reconhecer uma presença familiar.",memory:"O aconchego de uma presença",effects:{resilience:1},relationshipEffects:parent?[{characterId:parent.id,effects:{closeness:3,trust:2,affection:3}}]:[],duration:{months:2}}),
+      choice({id:"infant-sounds",label:"Reagir às vozes e aos sons da casa",consequence:"Vozes recorrentes começam a se destacar no meio dos ruídos cotidianos.",memory:"Vozes que começam a ser reconhecidas",effects:{perception:2,curiosity:1},duration:{months:2}}),
+      choice({id:"infant-routine",label:"Aos poucos, adaptar-se à rotina de cuidados",consequence:"A repetição de horários, colo e descanso ajuda a construir familiaridade com o ambiente.",memory:"Uma rotina em formação",effects:{resilience:1},duration:{months:3}})
+    ]
+  };
+  if (life.age >= 1 && life.age < 3) return {
+    chapter:"PRIMEIRAS DESCOBERTAS",
+    title:"O mundo está ao alcance das mãos",
+    paragraphs:[
+      "Você já reconhece pessoas, lugares e pequenas rotinas. Agora tenta alcançar, repetir e descobrir por conta própria — mesmo quando ainda precisa de ajuda.",
+      life.household ?? "A casa acompanha suas primeiras tentativas de independência."
+    ],
+    choices:[
+      choice({id:"toddler-explore",label:"Explorar objetos e lugares conhecidos",consequence:"A curiosidade cresce junto com a percepção do que é seguro e do que ainda exige ajuda.",memory:"Explorar o que está por perto",effects:{curiosity:2,perception:1},duration:{months:2}}),
+      choice({id:"toddler-imitate",label:"Imitar alguém da família nas tarefas do dia",consequence:"Repetir gestos simples aproxima você dos hábitos das pessoas com quem convive.",memory:"Aprender observando",effects:{sociability:1,intelligence:1},duration:{months:2}}),
+      choice({id:"toddler-play",label:"Brincar perto de outras crianças",consequence:"A presença de outras crianças desperta interesse, mesmo que dividir brinquedos e espaço ainda seja difícil.",memory:"As primeiras brincadeiras compartilhadas",effects:{sociability:2},duration:{months:3}}),
+      choice({id:"toddler-communicate",label:"Tentar expressar vontades e frustrações",consequence:"Palavras, gestos e reações começam a ajudar você a ser compreendido.",memory:"Encontrar maneiras de se expressar",effects:{confidence:1,curiosity:1},duration:{months:2}})
+    ]
+  };
   if (life.age < 3) return {
     chapter: "PRIMEIROS ANOS", title: "O mundo ganha forma",
     paragraphs: [`Você tem ${life.age} ${life.age === 1 ? "ano" : "anos"}. A casa é o primeiro universo que conhece.`, life.household ?? "A rotina da casa começa a ganhar forma ao seu redor.", `Sua família vive em uma condição ${life.origin?.socialClass ?? "ainda desconhecida"}; os recursos e a estabilidade da casa também influenciam as oportunidades que vão surgir.`, "Vozes, gestos e rotinas começam a adquirir significado. As pessoas ao redor também estão aprendendo a cuidar de você."],
