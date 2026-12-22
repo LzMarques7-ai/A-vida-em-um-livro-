@@ -428,3 +428,30 @@ button:focus-visible, a:focus-visible {
 .world-banner-kicker{color:var(--accent);font:650 9px system-ui,sans-serif;letter-spacing:.18em}
 .world-banner-title{font-size:clamp(20px,5vw,27px);font-weight:450;letter-spacing:-.025em}
 .world-banner-detail{color:var(--muted);font:11px/1.6 system-ui,sans-serif}
+
+
+/* Escolhas narrativas: cada opção apresenta intenção e consequência provável. */
+.choice-button {
+  display: grid;
+  gap: 7px;
+  min-height: 76px;
+  padding: 17px 18px;
+}
+.choice-label {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.choice-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+.event-scene .scene-title { color: var(--accent); }
+.event-scene .prose {
+  padding: 18px 19px;
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(110deg, rgba(200,167,123,.08), transparent 80%);
+}
+.event-scene .story-chapter { color: var(--accent); }
