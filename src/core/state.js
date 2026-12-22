@@ -48,11 +48,14 @@ export function applyChoice(life, choice, random = Math.random) {
     const effects = choice.schoolEffects;
     next.school = next.school ?? { enrolled: false, grade: 0, performance: 50, attendance: 90, motivation: 55, history: [] };
     if (effects.enroll) next.school.enrolled = true;
-    for (const key of ["grade", "performance", "attendance", "motivation"]) {
-      if (effects[key] !== undefined) next.school[key] = effects[key];
-    }
+    // Série é um valor absoluto; desempenho, frequência e motivação são
+    // variações aplicadas ao estado atual (exceto na matrícula inicial).
+    if (effects.grade !== undefined) next.school.grade = effects.grade;
     for (const key of ["performance", "attendance", "motivation"]) {
-      if (effects[key] !== undefined && key !== "grade") next.school[key] = Math.max(0, Math.min(100, Math.round(next.school[key])));
+      if (effects[key] !== undefined) {
+        const value = effects.enroll ? effects[key] : (next.school[key] ?? 0) + effects[key];
+        next.school[key] = Math.max(0, Math.min(100, Math.round(value)));
+      }
     }
     next.school.history = [...(next.school.history ?? []), { year: next.currentYear, age: next.age, choiceId: choice.id, effects }].slice(-80);
   }
