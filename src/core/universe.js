@@ -62,3 +62,33 @@ export function generateIdentity(world,random=Math.random){
  const system=world?.powerSystem,hasPotential=Boolean(system)&&random()<0.62,aptitude=hasPotential?integer(20,95,random):0;
  return {species,appearance,power:{systemId:system?.id??null,systemName:system?.name??null,aptitude,potential:hasPotential?integer(Math.max(aptitude,40),100,random):0,mastery:0,practice:0,energy:100,strain:0,abilities:[],awakened:false}};
 }
+
+const POWER_PATHS = {
+ arcane:["Percepção de mana","Faísca arcana","Barreira instável"],elemental:["Sentir um elemento","Manifestação elemental","Projeção elemental"],
+ rune:["Leitura rúnica","Inscrição simples","Selo de contenção"],ritual:["Preparar círculo","Ritual menor","Canalização ritual"],
+ divine:["Oração responsiva","Bênção menor","Proteção consagrada"],necromancy:["Sentir ecos","Toque de vitalidade","Vínculo espectral"],
+ summoning:["Reconhecer presença","Chamado menor","Vínculo de invocação"],alchemy:["Identificar reagentes","Mistura estável","Transmutação simples"],
+ enchantment:["Sentir propriedades","Encantamento menor","Imbuir objeto"],spirit:["Percepção espiritual","Comunicação breve","Canalização espiritual"],
+ qi:["Sentir o fluxo interno","Respiração concentrada","Pulso de energia"],cultivation:["Circulação inicial","Fortalecimento interno","Avanço de estágio"],
+ martial:["Postura fundamental","Técnica encadeada","Golpe refinado"],aura:["Perceber a própria aura","Expandir presença","Reforço de aura"],
+ psychic:["Percepção ampliada","Impulso mental","Contato telepático"],psionic:["Foco psônico","Pulso psônico","Campo de força"],
+ temporal:["Perceber distorções","Atraso momentâneo","Âncora temporal"],dimensional:["Sentir fronteiras","Dobra curta","Passagem dimensional"],
+ cosmic:["Percepção cósmica","Canalização mínima","Pulso cósmico"],blood:["Sentir herança","Controle sanguíneo","Ressonância vital"],
+ curse:["Identificar maldição","Marca menor","Vínculo de maldição"],pact:["Perceber contrato","Pacto menor","Cláusula vinculante"],
+ shadow:["Fundir-se à penumbra","Moldar sombra","Passo sombrio"],mutation:["Manifestação inicial","Controle da mutação","Adaptação ativa"],
+ genetic:["Mapear traço","Ativar expressão","Aprimoramento dirigido"],adaptation:["Resposta adaptativa","Resistência adquirida","Adaptação acelerada"],
+ symbiosis:["Perceber simbionte","Cooperação básica","Ação compartilhada"],technology:["Operar interface","Dispositivo especializado","Integração tecnológica"],
+ cybernetic:["Diagnóstico de implante","Controle neural","Sincronização total"],nanotech:["Comando de nanites","Reparo localizado","Reconfiguração de matéria"]
+};
+export function trainPower(power,random=Math.random){
+ if(!power?.systemId||power.potential<=0)return {power,unlocked:null,reason:"Sem aptidão identificada."};
+ const practice=(power.practice??0)+1,energy=Math.max(0,(power.energy??100)-12),strain=(power.strain??0)+Math.max(1,Math.round(10-power.aptitude/12));
+ const mastery=Math.min(power.potential,Math.max(power.mastery??0,Math.floor(practice*4+power.aptitude*.08)));
+ const path=POWER_PATHS[power.systemId]??["Manifestação inicial","Controle básico","Técnica avançada"];
+ const threshold=[1,4,9].find(n=>practice===n),index=power.abilities?.length??0;
+ let unlocked=null;
+ if(threshold&&index<path.length&&random()<Math.min(.95,.35+power.aptitude/150+practice*.025)){
+  unlocked={id:power.systemId+"-"+(index+1),name:path[index],level:1,mastery:0,description:"Uma manifestação inicial; eficácia e segurança dependem de prática, contexto e domínio."};
+ }
+ return {power:{...power,practice,energy,strain,mastery,awakened:Boolean((power.abilities?.length??0)+(unlocked?1:0)),abilities:unlocked?[...(power.abilities??[]),unlocked]:[...(power.abilities??[])]},unlocked,reason:unlocked?"Uma capacidade começou a se manifestar.":"A prática avançou, mas nenhuma nova capacidade se manifestou desta vez."};
+}
