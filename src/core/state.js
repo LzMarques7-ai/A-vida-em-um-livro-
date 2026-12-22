@@ -6,6 +6,7 @@ import { changeRelationship } from "./relationships.js";
 import { advanceCharacters } from "./characters.js";
 import { advanceTime } from "./time.js";
 import { advanceWorld } from "./world.js";
+import { trainPower } from "./universe.js";
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function createId(prefix = "entry") {
@@ -25,6 +26,7 @@ export function applyChoice(life, choice, random = Math.random) {
   };
   const date = new Date().toISOString();
   next.attributes = applyAttributeEffects(next.attributes, choice.effects);
+  if(choice.powerTraining){const result=trainPower(next.power,random);next.power=result.power;next.identity={...next.identity,power:result.power};next.events=[...(next.events??[]),{year:next.currentYear,age:next.age,type:"poder",text:result.reason,ability:result.unlocked?.name??null}].slice(-100);memory.description += " "+result.reason;}
   next.personality = applyPersonalityEffects(next.personality, choice.personalityEffects, memory);
   for (const activity of choice.practice ?? []) next.skills = practiceSkill(next.skills, activity, date, random);
   for (const item of choice.knowledgeGains ?? []) {
