@@ -169,3 +169,23 @@ test("as escolhas mudam de verdade entre cenas consecutivas da mesma idade", () 
   assert.equal(secondLife.sceneIndex, 1);
   assert.equal(thirdLife.sceneIndex, 2);
 });
+
+
+test("marcos de vida apresentam transições escolares nas idades certas", () => {
+  const life = createLife("Alex", () => 0.5);
+  const preschool = getScene({ ...life, age: 4, story: { milestonesSeen: [], flags: {}, history: [] } });
+  const school = getScene({ ...life, age: 6, story: { milestonesSeen: ["preschool-entry"], flags: {}, history: [] } });
+  const teen = getScene({ ...life, age: 15, story: { milestonesSeen: ["preschool-entry", "primary-school-entry", "middle-school-transition"], flags: {}, history: [] } });
+  assert.equal(preschool.title, "Um lugar novo para descobrir");
+  assert.equal(school.title, "O primeiro dia de aula");
+  assert.equal(teen.title, "Um novo ciclo: ensino médio");
+});
+
+test("escolha em marco escolar fica registrada e não reaparece", () => {
+  const life = { ...createLife("Alex", () => 0.5), age: 6, story: { milestonesSeen: [], flags: {}, history: [] } };
+  const scene = getScene(life);
+  const next = applyChoice(life, scene.choices[0], () => 0.99);
+  assert.ok(next.story.milestonesSeen.includes("primary-school-entry"));
+  assert.equal(next.story.flags.school, "participativo");
+  assert.notEqual(getScene(next).title, "O primeiro dia de aula");
+});
