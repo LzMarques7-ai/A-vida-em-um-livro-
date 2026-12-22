@@ -17,7 +17,7 @@ export function createCharacter({name,age,role,relationType=role,personality={},
 }
 export function generateFamily(birthYear,random=Math.random,context={}){
  const surname=pick(LAST_NAMES,random),members=[];
- const structure=pick(["nuclear","nuclear","single","extended","blended"],random);
+ const structure=context.structure??pick(["nuclear","nuclear","single","extended","blended"],random);
  const parentCount=structure==="single"?1:2;
  const parentRoles=parentCount===1?[pick(["mãe","pai"],random)]:["mãe","pai"];
  const parentGoals=["garantir segurança e estabilidade","construir oportunidades para a família","conciliar trabalho e presença em casa","oferecer uma infância diferente da que teve"];
