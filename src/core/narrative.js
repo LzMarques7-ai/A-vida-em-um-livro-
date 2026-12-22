@@ -12,6 +12,17 @@ export function getScene(life) {
     paragraphs: [`${life.name} viveu ${life.age} anos. Esta história chegou ao fim.`, `Causa registrada: ${life.ending?.cause ?? "não informada"}.`],
     choices: []
   };
+  if (life.world?.rules && !life.world.rules.realistic) {
+    const system=life.power?.systemName;
+    const stage=life.age<3?"PRIMEIROS ANOS":life.age<12?"INFÂNCIA":life.age<18?"ADOLESCÊNCIA":life.age<30?"INÍCIO DA VIDA ADULTA":"VIDA ADULTA";
+    const options=[
+      choice({id:"explore-world",label:"Explorar o ambiente ao seu redor",consequence:"Você aprende sobre os perigos, os costumes e as possibilidades do lugar onde nasceu.",memory:"Primeiras descobertas do mundo",effects:{curiosity:2,perception:1},duration:{months:3}}),
+      choice({id:"learn-culture",label:"Aprender os costumes da sua comunidade",consequence:"As tradições e regras locais começam a influenciar sua visão de mundo.",memory:"Aprendizado cultural",effects:{intelligence:1,sociability:1},duration:{months:4}}),
+      choice({id:"train-body",label:"Desenvolver o corpo e a disciplina",consequence:"A prática fortalece coordenação, resistência e constância.",memory:"Primeiro treinamento",effects:{health:2,discipline:2},practice:[{id:"world-training",name:"Treinamento e disciplina",domain:"Físico",amount:4}],duration:{months:4}}),
+      choice({id:"study-power",label:system?"Investigar sinais do seu potencial especial":"Estudar conhecimentos úteis deste mundo",consequence:system?"Você começa a observar possíveis manifestações, mas potencial não significa domínio e nenhuma capacidade foi despertada automaticamente.":"O estudo amplia sua compreensão do mundo e pode abrir oportunidades futuras.",memory:"Investigar possibilidades",effects:{curiosity:2,intelligence:1},practice:[{id:"world-lore",name:"Conhecimento do mundo",domain:"Intelectual",amount:4}],duration:{months:4}})
+    ];
+    return {chapter:stage,title:"Uma existência em "+(life.world.genre??"um mundo desconhecido"),paragraphs:[life.name+" nasceu em "+(life.world.setting??"um lugar ainda sem nome")+", em um universo de "+(life.world.genre??"natureza desconhecida")+".", "Sua espécie é "+(life.species?.name??"desconhecida")+". "+(system?"Este mundo possui o sistema "+system+", mas suas regras, custos e limites ainda precisam ser descobertos.":"Nenhum sistema de poder foi associado a você nesta geração."), "A cultura, as condições de vida e as relações ao seu redor vão influenciar o que você poderá aprender e se tornar."],choices:options};
+  }
   if (life.age < 3) return {
     chapter: "PRIMEIROS ANOS", title: "O mundo ganha forma",
     paragraphs: [`Você tem ${life.age} ${life.age === 1 ? "ano" : "anos"}. A casa é o primeiro universo que conhece.`, life.household ?? "A rotina da casa começa a ganhar forma ao seu redor.", `Sua família vive em uma condição ${life.origin?.socialClass ?? "ainda desconhecida"}; os recursos e a estabilidade da casa também influenciam as oportunidades que vão surgir.`, "Vozes, gestos e rotinas começam a adquirir significado. As pessoas ao redor também estão aprendendo a cuidar de você."],
