@@ -262,7 +262,7 @@ const LIFE_MILESTONES = [
 
 function milestoneScene(life) {
   const story = life.story ?? { milestonesSeen: [] };
-  const milestone = LIFE_MILESTONES.find(item => item.age === life.age && !story.milestonesSeen?.includes(item.id));
+  const milestone = LIFE_MILESTONES.find(item => item.age <= life.age && !story.milestonesSeen?.includes(item.id));
   if (!milestone) return null;
   const person = (life.characters ?? []).find(item => item.alive && (item.role === "mãe" || item.role === "pai")) ?? (life.characters ?? []).find(item => item.alive);
   return { chapter: milestone.chapter, title: milestone.title, paragraphs: milestone.paragraphs, choices: milestone.choices(life, person) };
