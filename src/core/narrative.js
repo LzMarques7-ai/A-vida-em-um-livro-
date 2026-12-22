@@ -14,7 +14,7 @@ export function getScene(life) {
   };
   if (life.age < 3) return {
     chapter: "PRIMEIROS ANOS", title: "O mundo ganha forma",
-    paragraphs: [`Você tem ${life.age} ${life.age === 1 ? "ano" : "anos"}. A casa é o primeiro universo que conhece.`, "Vozes, gestos e rotinas começam a adquirir significado. As pessoas ao redor também estão aprendendo a cuidar de você."],
+    paragraphs: [`Você tem ${life.age} ${life.age === 1 ? "ano" : "anos"}. A casa é o primeiro universo que conhece.`, life.household ?? "A rotina da casa começa a ganhar forma ao seu redor.", `Sua família vive em uma condição ${life.origin?.socialClass ?? "ainda desconhecida"}; os recursos e a estabilidade da casa também influenciam as oportunidades que vão surgir.`, "Vozes, gestos e rotinas começam a adquirir significado. As pessoas ao redor também estão aprendendo a cuidar de você."],
     choices: [
       choice({ id:"observe", label:"Observar os sons e movimentos da casa", consequence:"Você passa a reconhecer ritmos e presenças familiares.", memory:"Os primeiros ritmos", effects:{ curiosity:2, perception:2 }, personalityEffects:{ openness:1 }, duration:{months:2} }),
       choice({ id:"seek-comfort", label:"Buscar colo e proximidade quando algo assusta", consequence:"A presença constante de alguém se torna uma referência de segurança.", memory:"Um lugar seguro", effects:{ resilience:2 }, personalityEffects:{ sensitivity:1, empathy:1 }, duration:{months:2} }),
