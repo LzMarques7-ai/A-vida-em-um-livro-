@@ -15,6 +15,7 @@ const APP_SHELL = [
   "./src/core/time.js",
   "./src/core/archive.js",
   "./src/core/world.js",
+  "./src/core/universe.js",
   "./src/core/events.js",
   "./src/core/generation.js",
   "./src/core/state.js",
