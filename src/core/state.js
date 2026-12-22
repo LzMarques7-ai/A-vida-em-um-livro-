@@ -9,6 +9,7 @@ import { advanceWorld } from "./world.js";
 import { trainPower } from "./universe.js";
 import { rollLifeEvent, resolveEvent } from "./events.js";
 import { advanceSimulation } from "./simulation.js";
+import { applyEducationChoice } from "./education.js";
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function createId(prefix = "entry") {
@@ -57,19 +58,7 @@ export function applyChoice(life, choice, random = Math.random) {
     for (const key of ["energy","stress"]) if (choice.healthEffects[key] !== undefined) next.health[key] = Math.max(0,Math.min(100,(next.health[key]??0)+choice.healthEffects[key]));
   }
   if (choice.schoolEffects) {
-    const effects = choice.schoolEffects;
-    next.school = next.school ?? { enrolled: false, grade: 0, performance: 50, attendance: 90, motivation: 55, history: [] };
-    if (effects.enroll) next.school.enrolled = true;
-    // Série é um valor absoluto; desempenho, frequência e motivação são
-    // variações aplicadas ao estado atual (exceto na matrícula inicial).
-    if (effects.grade !== undefined) next.school.grade = effects.grade;
-    for (const key of ["performance", "attendance", "motivation"]) {
-      if (effects[key] !== undefined) {
-        const value = effects.enroll ? effects[key] : (next.school[key] ?? 0) + effects[key];
-        next.school[key] = Math.max(0, Math.min(100, Math.round(value)));
-      }
-    }
-    next.school.history = [...(next.school.history ?? []), { year: next.currentYear, age: next.age, choiceId: choice.id, effects }].slice(-80);
+    next.school = applyEducationChoice(next.school, choice.schoolEffects, next.currentYear, next.age, choice.id);
   }
   if (choice.storyEffects) {
     const effects = choice.storyEffects;
