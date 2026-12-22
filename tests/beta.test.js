@@ -8,7 +8,7 @@ import { changeRelationship } from "../src/core/relationships.js";
 
 test("vida beta nasce com família, pessoas e vínculos independentes",()=>{
  const life=createLife("Lia",()=>0.5);
- assert.equal(life.schemaVersion,3);
+ assert.equal(life.schemaVersion,5);
  assert.ok(life.characters.length>=2);
  assert.equal(life.relationships.length,life.characters.length);
  assert.equal(life.status,"alive");
