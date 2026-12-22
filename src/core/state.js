@@ -7,6 +7,7 @@ import { advanceCharacters } from "./characters.js";
 import { advanceTime } from "./time.js";
 import { advanceWorld } from "./world.js";
 import { trainPower } from "./universe.js";
+import { rollLifeEvent, resolveEvent } from "./events.js";
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function createId(prefix = "entry") {
@@ -26,6 +27,10 @@ export function applyChoice(life, choice, random = Math.random) {
   };
   const date = new Date().toISOString();
   next.attributes = applyAttributeEffects(next.attributes, choice.effects);
+  if (choice.eventResolution && next.pendingEvent) {
+    next.events = [...(next.events ?? []), { ...resolveEvent(next.pendingEvent, choice.id), year: next.currentYear, age: next.age }].slice(-100);
+    next.pendingEvent = null;
+  }
   if(choice.powerTraining){const result=trainPower(next.power,random);next.power=result.power;next.identity={...next.identity,power:result.power};next.events=[...(next.events??[]),{year:next.currentYear,age:next.age,type:"poder",text:result.reason,ability:result.unlocked?.name??null}].slice(-100);memory.description += " "+result.reason;}
   next.personality = applyPersonalityEffects(next.personality, choice.personalityEffects, memory);
   for (const activity of choice.practice ?? []) next.skills = practiceSkill(next.skills, activity, date, random);
@@ -41,6 +46,7 @@ export function applyChoice(life, choice, random = Math.random) {
   timed.characters = advanceCharacters(timed.characters, timed.currentYear - next.currentYear);
   timed.world = { ...timed.world, year: timed.currentYear };
   timed.sceneIndex += 1;
+  if (!choice.eventResolution) timed.pendingEvent = rollLifeEvent(timed, random);
   timed.updatedAt = date;
   return timed;
 }
