@@ -4,6 +4,11 @@ function familyChoice(life, person, label, consequence, effects, relationshipEff
     memory: label, effects, relationshipEffects: [{ characterId: person.id, effects: relationshipEffects }] });
 }
 export function getScene(life) {
+  if (life.pendingEvent && !life.pendingEvent.resolved) return {
+    chapter: "ACONTECIMENTO", title: life.pendingEvent.title,
+    paragraphs: [life.pendingEvent.description, "O que você fizer agora não precisa definir toda a sua vida, mas pode mudar a maneira como este momento será lembrado."],
+    choices: life.pendingEvent.consequences ?? []
+  };
   const people = (life.characters ?? []).filter(person => person.alive);
   const parent = people.find(person => person.role === "mãe") ?? people[0];
   const sibling = people.find(person => person.role === "irmã" || person.role === "irmão");
