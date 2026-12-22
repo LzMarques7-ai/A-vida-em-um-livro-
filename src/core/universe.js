@@ -6,24 +6,24 @@ export const WORLD_GENRES = [
 ["high-fantasy","Alta fantasia","fantasia",["human","elf","dwarf","dragonkin","fae","beastfolk"],["arcane","elemental","divine","spirit","summoning"],["continentes mágicos","reinos ancestrais"]],
 ["dark-fantasy","Fantasia sombria","fantasia",["human","orc","undead","demon","beastfolk"],["necromancy","curse","blood","spirit","pact"],["territórios amaldiçoados","reinos em ruína"]],
 ["oriental-fantasy","Fantasia oriental","fantasia",["human","dragonkin","spirit","beastfolk","fae"],["cultivation","qi","martial","spirit"],["dinastias","monastérios"]],
-["mythic","Mitológico","fantasia",["human","giant","spirit","spirit","beastfolk"],["divine","cosmic","spirit","pact"],["domínios divinos","terras lendárias"]],
+["mythic","Mitológico","fantasia",["human","giant","fae","spirit","beastfolk"],["divine","cosmic","spirit","pact"],["domínios divinos","terras lendárias"]],
 ["supernatural","Sobrenatural","sobrenatural",["human","vampire","werefolk","ghost","demon"],["psychic","blood","curse","shadow","spirit"],["cidades veladas","sociedades secretas"]],
 ["cosmic-horror","Horror cósmico","horror",["human","spirit","beastfolk","synthetic"],["cosmic","psychic","dimensional","curse"],["fronteiras desconhecidas","colônias isoladas"]],
 ["gothic-horror","Horror gótico","horror",["human","vampire","undead","ghost"],["blood","necromancy","curse","pact"],["cidades antigas","vilarejos enevoados"]],
 ["post-apocalyptic","Pós-apocalíptico","distopia",["human","mutant","cyborg","beastfolk"],["mutation","adaptation","technology","symbiosis"],["zonas de ruína","assentamentos"]],
 ["dystopian","Distópico","distopia",["human","cyborg","mutant"],["technology","psychic","mutation"],["estados de vigilância","cidades segregadas"]],
 ["cyberpunk","Cyberpunk","ficcao",["human","cyborg","android","mutant"],["cybernetic","nanotech","psychic","technology"],["megacidades","zonas corporativas"]],
-["steampunk","Steampunk","ficcao",["human","android","synthetic","elf"],["technology","alchemy","rune","technology"],["cidades a vapor","colônias industriais"]],
+["steampunk","Steampunk","ficcao",["human","android","synthetic","elf"],["technology","alchemy","rune","enchantment"],["cidades a vapor","colônias industriais"]],
 ["dieselpunk","Dieselpunk","ficcao",["human","cyborg","android"],["technology","cybernetic","alchemy"],["metrópoles industriais","frentes de guerra"]],
 ["science-fiction","Ficção científica","ficcao",["human","alien","android","cyborg","synthetic"],["technology","nanotech","genetic","psychic"],["colônias planetárias","estações orbitais"]],
-["space-opera","Space opera","ficcao",["human","alien","synthetic","alien","beastfolk"],["cosmic","technology","psionic","dimensional"],["federações estelares","impérios galácticos"]],
-["biopunk","Biopunk","ficcao",["human","mutant","beastfolk","synthetic","beastfolk"],["genetic","mutation","symbiosis","adaptation"],["laboratórios vivos","cidades orgânicas"]],
+["space-opera","Space opera","ficcao",["human","alien","synthetic","cyborg","beastfolk"],["cosmic","technology","psionic","dimensional"],["federações estelares","impérios galácticos"]],
+["biopunk","Biopunk","ficcao",["human","mutant","cyborg","synthetic","plantfolk"],["genetic","mutation","symbiosis","adaptation"],["laboratórios vivos","cidades orgânicas"]],
 ["solarpunk","Solarpunk","ficcao",["human","synthetic","beastfolk","plantfolk"],["technology","symbiosis","adaptation","elemental"],["ecocidades","comunidades regenerativas"]],
 ["superhero","Super-heróis","superpoder",["human","mutant","alien","cyborg","beastfolk"],["mutation","psychic","cosmic","genetic","technology"],["metrópoles","cidades protegidas"]],
 ["cultivation","Artes marciais e cultivação","fantasia",["human","beastfolk","dragonkin","spirit"],["cultivation","qi","martial","blood","spirit"],["seitas","reinos marciais"]],
-["monster-world","Mundo de monstros","fantasia",["beastfolk","dragonkin","beastfolk","plantfolk","giant"],["mutation","elemental","symbiosis","adaptation"],["ecossistemas selvagens","territórios de caça"]],
+["monster-world","Mundo de monstros","fantasia",["beastfolk","dragonkin","mutant","plantfolk","giant"],["mutation","elemental","symbiosis","adaptation"],["ecossistemas selvagens","territórios de caça"]],
 ["exploration","Exploração e aventura","aventura",["human","elf","dwarf","alien","beastfolk","synthetic"],["rune","alchemy","technology","elemental"],["arquipélagos","fronteiras desconhecidas"]],
-["beastfolk","Híbrido e autoral","hibrido",["human","elf","orc","alien","mutant","spirit","cyborg","beastfolk"],["arcane","technology","mutation","psychic","spirit"],["mundos em formação","civilizações singulares"]]
+["hybrid","Híbrido e autoral","hibrido",["human","elf","orc","alien","mutant","spirit","cyborg","beastfolk"],["arcane","technology","mutation","psychic","spirit"],["mundos em formação","civilizações singulares"]]
 ].map(([id,name,kind,species,systems,settings])=>({id,name,kind,species,systems,settings}));
 
 export const POWER_SYSTEMS = [
@@ -54,11 +54,11 @@ export function generateUniverse(random=Math.random){
  const system=systemPool.length&&genre.kind!=="realista"&&random()<0.68?pick(systemPool,random):null;
  return {id:genre.id,genre:genre.name,genreId:genre.id,kind:genre.kind,setting:pick(genre.settings,random),seed:integer(100000,999999999,random),speciesAvailable:genre.species,systemAvailable:genre.systems,
  powerSystem:system?{...system,rarity:random()<0.15?"raro":random()<0.35?"incomum":"comum"}:null,
- rules:{realistic:genre.kind==="realista",magic:genre.systems.some(id=>["arcane","elemental","rune","spirit","spirit","qi","cultivation"].includes(id)),technology:["ficcao","distopia"].includes(genre.kind)||genre.id==="steampunk"||genre.id==="cyberpunk",supernatural:["sobrenatural","horror","fantasia"].includes(genre.kind)}};
+ rules:{realistic:genre.kind==="realista",magic:genre.systems.some(id=>["arcane","elemental","rune","divine","spirit","qi","cultivation"].includes(id)),technology:["ficcao","distopia"].includes(genre.kind)||genre.id==="steampunk"||genre.id==="cyberpunk",supernatural:["sobrenatural","horror","fantasia"].includes(genre.kind)}};
 }
 export function generateIdentity(world,random=Math.random){
  const pool=(world?.speciesAvailable??["human"]).map(id=>SPECIES.find(s=>s.id===id)).filter(Boolean),species=pick(pool.length?pool:[SPECIES[0]],random),profile=APPEARANCE[species.kind]??APPEARANCE.human;
  const appearance={heightCm:integer(...profile.height,random),build:pick(profile.build,random),skin:pick(profile.skin,random),eyes:pick(profile.eyes,random),hair:pick(profile.hair,random),distinctiveFeature:pick(["uma pequena cicatriz","marcas naturais discretas","uma diferença sutil na íris","nenhuma marca especialmente notável","padrões incomuns na pele"],random)};
  const system=world?.powerSystem,hasPotential=Boolean(system)&&random()<0.62,aptitude=hasPotential?integer(20,95,random):0;
- return {species,appearance,power:{systemId:system?.id??null,systemName:system?.name??null,aptitude,potential:hasPotential?integer(Math.max(aptitude,40),100,random):0,mastery:0,abilities:[],awakened:false}};
+ return {species,appearance,power:{systemId:system?.id??null,systemName:system?.name??null,aptitude,potential:hasPotential?integer(Math.max(aptitude,40),100,random):0,mastery:0,practice:0,energy:100,strain:0,abilities:[],awakened:false}};
 }
