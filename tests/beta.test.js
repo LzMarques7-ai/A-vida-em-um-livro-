@@ -59,7 +59,7 @@ test("origens geradas possuem contextos coerentes e diferentes",()=>{
  assert.notEqual(first.socialClass,second.socialClass);
 });
 test("estrutura familiar sorteada é respeitada pelos personagens gerados",()=>{
- const life=createLife("Lia",()=>0.1);
+ const life=createLife("Lia",()=>0.5);
  assert.equal(life.characters.filter(person=>person.role==="mãe"||person.role==="pai").length,1);
  assert.equal(life.origin.structure,"single");
 });
