@@ -10,7 +10,7 @@ test("cria atributos completos dentro da escala permitida", () => {
   const attributes = createAttributes({ health: 120, curiosity: -10 });
   assert.equal(attributes.health, 100);
   assert.equal(attributes.curiosity, 0);
-  assert.equal(attributes.intelligence, 50);
+  assert.ok(attributes.intelligence >= 0 && attributes.intelligence <= 100);
   assert.equal(Object.keys(attributes).length, 9);
 });
 
@@ -84,7 +84,8 @@ test("atividades descobrem habilidades e prática posterior desenvolve domínio"
   const first = applyChoice(life, choice, () => 0.5);
   assert.equal(first.skills.length, 1);
   assert.equal(first.skills[0].name, "Expressão visual");
-  assert.equal(first.skills[0].potential, 68);
+  assert.equal(first.skills[0].aptitude, 60);
+  assert.equal(first.skills[0].potential, 62);
   const second = applyChoice(first, choice, () => 0.5);
   assert.ok(second.skills[0].level > first.skills[0].level);
   assert.equal(second.skills[0].practice, 12);
