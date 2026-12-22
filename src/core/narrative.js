@@ -118,22 +118,132 @@ function buildScene(life) {
 }
 
 
-// Cada decisão deixa a próxima página diferente: a cena recorda o que acabou
-// de acontecer e a ordem das possibilidades muda conforme a trajetória.
+// A história precisa produzir acontecimentos diferentes, não apenas reordenar
+// os mesmos botões. Cada faixa etária tem pequenos ciclos narrativos próprios.
+function followUpScene(life, scene, index) {
+  const cycle = index % 3;
+  if (cycle === 0) return scene;
+  const age = life.age;
+  let title = scene.title;
+  let paragraphs = [];
+  let choices = [];
+
+  if (age === 0) {
+    title = cycle === 1 ? "Uma presença que começa a ser familiar" : "Os primeiros sinais de reconhecimento";
+    paragraphs = cycle === 1
+      ? ["Os dias passam entre cuidados, sono e momentos breves de atenção. Algumas vozes e formas de carinho começam a se tornar familiares.", "Quem cuida de você também ajusta a rotina enquanto aprende a interpretar suas reações."]
+      : ["O ambiente já não é inteiramente desconhecido. Sons recorrentes, rostos próximos e pequenas rotinas começam a formar referências.", "Ainda não há palavras, mas suas reações comunicam conforto, curiosidade e desconforto."];
+    choices = cycle === 1 ? [
+      choice({id:"infant-face",label:"Acompanhar com os olhos um rosto conhecido",consequence:"Você passa a reagir com mais atenção às pessoas que aparecem com frequência.",memory:"Um rosto familiar",effects:{perception:2,sociability:1},duration:{months:2}}),
+      choice({id:"infant-response",label:"Responder com sons e movimentos quando falam com você",consequence:"As interações se tornam mais frequentes e ajudam a estabelecer uma troca inicial.",memory:"Uma primeira troca de sons",effects:{sociability:2,curiosity:1},duration:{months:2}}),
+      choice({id:"infant-rest",label:"Manter uma rotina tranquila de descanso e cuidado",consequence:"A previsibilidade dos cuidados ajuda a organizar seus primeiros meses.",memory:"Dias de cuidado e descanso",effects:{resilience:1},duration:{months:3}})
+    ] : [
+      choice({id:"infant-touch",label:"Explorar texturas e objetos colocados perto de você",consequence:"O contato com diferentes objetos amplia suas experiências sensoriais.",memory:"Texturas e descobertas",effects:{perception:2,curiosity:1},duration:{months:2}}),
+      choice({id:"infant-voice",label:"Demonstrar animação ao reconhecer uma voz",consequence:"Uma presença recorrente começa a provocar reações mais claras.",memory:"Reconhecer uma voz",effects:{sociability:2},duration:{months:2}}),
+      choice({id:"infant-rhythm",label:"Reagir às músicas e aos sons repetidos da casa",consequence:"Ritmos familiares passam a chamar sua atenção e despertar respostas.",memory:"Os sons da casa",effects:{curiosity:2,perception:1},duration:{months:2}})
+    ];
+  } else if (age < 3) {
+    title = cycle === 1 ? "Quase tudo vira descoberta" : "Aprender a fazer sozinho";
+    paragraphs = cycle === 1
+      ? ["Você começa a antecipar algumas rotinas e demonstra preferência por certos objetos, brincadeiras e pessoas.", "Nem sempre consegue explicar o que quer. Às vezes, um gesto ou uma insistência diz bastante."]
+      : ["A vontade de participar cresce. Você tenta repetir tarefas simples, escolher o que quer fazer e imitar quem está por perto.", "A autonomia aparece aos poucos, entre tentativas, limites e ajuda."]
+    choices = cycle === 1 ? [
+      choice({id:"toddler-choice",label:"Insistir em escolher uma brincadeira",consequence:"Você começa a demonstrar preferências com mais clareza, mesmo quando precisa aceitar limites.",memory:"Uma preferência própria",effects:{confidence:1,curiosity:1},duration:{months:2}}),
+      choice({id:"toddler-words",label:"Repetir palavras novas que escuta em casa",consequence:"O vocabulário cresce por repetição e pelas respostas de quem conversa com você.",memory:"Palavras que começam a fazer sentido",effects:{intelligence:1,sociability:1},duration:{months:2}}),
+      choice({id:"toddler-help",label:"Tentar participar de uma tarefa simples",consequence:"Você aprende observando e recebendo ajuda para fazer pequenas coisas.",memory:"Ajudar do seu jeito",effects:{discipline:1,confidence:1},duration:{months:3}})
+    ] : [
+      choice({id:"toddler-imaginary",label:"Inventar uma brincadeira com objetos comuns",consequence:"A imaginação transforma objetos familiares em novas possibilidades.",memory:"Uma brincadeira inventada",effects:{creativity:2,curiosity:1},duration:{months:2}}),
+      choice({id:"toddler-social",label:"Se aproximar de uma criança que está brincando",consequence:"Você experimenta dividir atenção e espaço com alguém da sua idade.",memory:"Uma aproximação na brincadeira",effects:{sociability:2},duration:{months:2}}),
+      choice({id:"toddler-boundary",label:"Reagir quando alguém interrompe o que está fazendo",consequence:"As pessoas ao redor começam a reconhecer suas preferências e a ensinar limites.",memory:"Aprender a lidar com limites",effects:{resilience:1,confidence:1},duration:{months:2}})
+    ];
+  } else if (age < 6) {
+    title = cycle === 1 ? "Uma pequena novidade na rotina" : "O mundo começa a ter regras";
+    paragraphs = cycle === 1
+      ? ["Uma atividade, uma pessoa ou um lugar começa a ocupar mais espaço nos seus dias. Você passa a reconhecer o que gosta e o que evita.", "As brincadeiras também revelam como você reage quando algo não acontece como esperava."]
+      : ["Você percebe que nem todo lugar funciona do mesmo jeito. Existem combinados, horários e outras crianças com vontades próprias.", "Aos poucos, aprende a negociar, esperar e expressar o que sente."]
+    choices = cycle === 1 ? [
+      choice({id:"preschool-friend",label:"Tentar se aproximar de uma criança da turma",consequence:"Uma convivência repetida pode se transformar em amizade, ainda que comece de forma tímida.",memory:"Uma nova aproximação",effects:{sociability:2},duration:{months:3}}),
+      choice({id:"preschool-curious",label:"Fazer perguntas sobre algo que chamou sua atenção",consequence:"Uma pergunta leva a outra e amplia seu interesse pelo ambiente.",memory:"Uma pergunta importante",effects:{curiosity:2,intelligence:1},duration:{months:2}}),
+      choice({id:"preschool-play",label:"Criar uma brincadeira usando o que tem por perto",consequence:"Você exercita imaginação e aprende a transformar recursos simples em diversão.",memory:"Inventar uma brincadeira",effects:{creativity:2},duration:{months:2}})
+    ] : [
+      choice({id:"preschool-rules",label:"Tentar seguir os combinados de uma brincadeira",consequence:"Você começa a entender como regras ajudam um grupo a brincar junto.",memory:"As primeiras regras compartilhadas",effects:{discipline:1,sociability:1},duration:{months:3}}),
+      choice({id:"preschool-frustration",label:"Pedir ajuda quando algo não dá certo",consequence:"Você experimenta uma forma de lidar com frustração sem abandonar a atividade.",memory:"Aprender a pedir ajuda",effects:{resilience:1,confidence:1},duration:{months:2}}),
+      choice({id:"preschool-family",label:"Contar à família algo que aconteceu no dia",consequence:"Conversar sobre o cotidiano ajuda a organizar lembranças e fortalecer vínculos.",memory:"Contar sobre o dia",effects:{sociability:1,confidence:1},duration:{months:2}})
+    ];
+  } else if (age < 12) {
+    title = cycle === 1 ? "Entre a escola e as amizades" : "Descobrir onde você se encaixa";
+    paragraphs = cycle === 1
+      ? ["A rotina começa a ter compromissos mais claros. Na escola, algumas matérias despertam interesse; outras exigem paciência.", "Fora da sala, amizades e pequenos conflitos também ensinam sobre convivência."]
+      : ["Você passa a comparar suas habilidades com as das outras crianças, mas percebe que cada pessoa tem seu próprio ritmo.", "Um comentário, uma atividade ou uma amizade pode mudar a maneira como você vê a si mesmo."]
+    choices = cycle === 1 ? [
+      choice({id:"school-subject",label:"Se dedicar a uma matéria que despertou curiosidade",consequence:"O interesse faz você procurar respostas além do que foi pedido na aula.",memory:"Uma matéria que chamou atenção",effects:{intelligence:2,curiosity:1},practice:[{id:"school-learning",name:"Aprendizagem escolar",domain:"Intelectual",amount:3}],duration:{months:4}}),
+      choice({id:"school-team",label:"Participar de uma atividade em grupo",consequence:"Você aprende a colaborar e a lidar com opiniões diferentes.",memory:"Fazer parte de um grupo",effects:{sociability:2},duration:{months:3}}),
+      choice({id:"school-hobby",label:"Experimentar um passatempo fora da escola",consequence:"Um interesse novo passa a ocupar parte do seu tempo livre.",memory:"Um novo passatempo",effects:{creativity:1,curiosity:2},duration:{months:3}})
+    ] : [
+      choice({id:"school-conflict",label:"Conversar depois de um desentendimento com um colega",consequence:"Você tenta compreender o outro lado sem fingir que nada aconteceu.",memory:"Uma conversa depois do conflito",effects:{empathy:1,confidence:1},duration:{months:2}}),
+      choice({id:"school-challenge",label:"Tentar novamente uma atividade em que teve dificuldade",consequence:"A repetição ajuda a perceber o que precisa ser ajustado para melhorar.",memory:"Tentar mais uma vez",effects:{discipline:2,resilience:1},duration:{months:3}}),
+      choice({id:"school-family",label:"Dividir com alguém de confiança uma preocupação",consequence:"Falar sobre o que incomoda pode trazer apoio e novas perspectivas.",memory:"Compartilhar uma preocupação",effects:{confidence:1,resilience:1},duration:{months:2}})
+    ];
+  } else if (age < 18) {
+    title = cycle === 1 ? "Pressões, expectativas e vontade própria" : "Nem todo mundo espera a mesma coisa de você";
+    paragraphs = cycle === 1
+      ? ["As cobranças começam a se acumular: escola, futuro, amizades e a necessidade de descobrir o que realmente importa.", "Nem sempre é fácil separar suas vontades das expectativas das pessoas próximas."]
+      : ["Uma conversa ou experiência recente faz você reconsiderar uma opinião. Algumas relações se aproximam; outras ficam mais distantes.", "O futuro parece urgente em certos dias e distante em outros."]
+    choices = cycle === 1 ? [
+      choice({id:"teen-exam",label:"Organizar os estudos para uma prova ou objetivo próximo",consequence:"Você transforma uma preocupação ampla em tarefas menores e mais possíveis.",memory:"Preparar-se para um objetivo",effects:{discipline:2,intelligence:1},duration:{months:2}}),
+      choice({id:"teen-boundaries",label:"Conversar sobre um limite que precisa ser respeitado",consequence:"Você tenta afirmar sua autonomia sem ignorar as consequências da conversa.",memory:"Defender um limite",effects:{confidence:2},duration:{months:2}}),
+      choice({id:"teen-friend",label:"Dar atenção a uma amizade que anda distante",consequence:"Uma iniciativa pode reaproximar vocês ou deixar mais claro que a relação mudou.",memory:"Procurar uma amizade",effects:{sociability:1,empathy:1},duration:{months:2}})
+    ] : [
+      choice({id:"teen-future",label:"Pesquisar caminhos de estudo ou trabalho",consequence:"Você começa a conhecer possibilidades concretas sem precisar decidir tudo agora.",memory:"Investigar o próprio futuro",effects:{curiosity:2,intelligence:1},duration:{months:3}}),
+      choice({id:"teen-identity",label:"Experimentar um interesse que ainda não conhece bem",consequence:"A experiência amplia suas referências e pode revelar uma afinidade inesperada.",memory:"Experimentar algo novo",effects:{openness:1,creativity:1},duration:{months:3}}),
+      choice({id:"teen-rest",label:"Reservar um tempo para descansar da pressão",consequence:"Você reconhece que descanso também faz parte de sustentar responsabilidades.",memory:"Um intervalo necessário",effects:{resilience:1,health:1},duration:{months:2}})
+    ];
+  } else if (age < 30) {
+    title = cycle === 1 ? "A vida prática começa a cobrar respostas" : "Um caminho ainda em construção";
+    paragraphs = cycle === 1
+      ? ["Trabalho, estudo, dinheiro e relações disputam espaço na rotina. Nem sempre dá para avançar em tudo ao mesmo tempo.", "Uma decisão pequena pode reorganizar os próximos meses."]
+      : ["Você começa a perceber o custo real de algumas escolhas. O que parecia simples exige tempo, consistência e, às vezes, abrir mão de outra coisa.", "Ainda há espaço para mudar de direção."]
+    choices = cycle === 1 ? [
+      choice({id:"adult-budget",label:"Rever gastos e prioridades do mês",consequence:"Você ganha uma visão mais concreta do que pode assumir e do que precisa esperar.",memory:"Reorganizar as prioridades",effects:{discipline:2},duration:{months:2}}),
+      choice({id:"adult-skill",label:"Aprender algo que pode ampliar suas oportunidades",consequence:"O aprendizado não garante uma mudança imediata, mas cria uma possibilidade real.",memory:"Investir em uma habilidade",effects:{intelligence:1,curiosity:1},duration:{months:4}}),
+      choice({id:"adult-relationship",label:"Ter uma conversa honesta com alguém próximo",consequence:"A conversa pode aproximar vocês ou revelar diferenças que estavam sendo evitadas.",memory:"Uma conversa necessária",effects:{confidence:1,empathy:1},duration:{months:2}})
+    ] : [
+      choice({id:"adult-opportunity",label:"Avaliar uma oportunidade antes de aceitá-la",consequence:"Você considera ganhos, custos e impactos na rotina antes de se comprometer.",memory:"Ponderar uma oportunidade",effects:{intelligence:1,discipline:1},duration:{months:2}}),
+      choice({id:"adult-health",label:"Retomar um cuidado pessoal que ficou de lado",consequence:"Pequenas mudanças ajudam a recuperar uma rotina mais sustentável.",memory:"Retomar um cuidado",effects:{health:1,resilience:1},duration:{months:2}}),
+      choice({id:"adult-change",label:"Considerar uma mudança na direção que está seguindo",consequence:"Você começa a avaliar o que ainda faz sentido e o que já não combina com seus objetivos.",memory:"Questionar o próprio caminho",effects:{curiosity:1,confidence:1},duration:{months:3}})
+    ];
+  } else {
+    title = cycle === 1 ? "O tempo também muda as prioridades" : "O que vale a pena preservar";
+    paragraphs = cycle === 1
+      ? ["As responsabilidades e os vínculos acumulados tornam algumas decisões mais delicadas. O que você escolhe agora também afeta outras pessoas.", "Experiência ajuda, mas não elimina dúvidas."]
+      : ["Algumas prioridades perderam força; outras se tornaram indispensáveis. O passado oferece referências, não respostas prontas.", "Ainda é possível aprender, reparar relações e começar algo diferente."]
+    choices = cycle === 1 ? [
+      choice({id:"later-family",label:"Aproximar-se de alguém da família",consequence:"Você abre espaço para uma convivência que talvez tenha ficado em segundo plano.",memory:"Reaproximar-se da família",effects:{empathy:1,sociability:1},duration:{months:3}}),
+      choice({id:"later-mentor",label:"Compartilhar uma experiência com alguém mais jovem",consequence:"Uma experiência antiga ganha novo significado quando pode ajudar outra pessoa.",memory:"Transmitir experiência",effects:{empathy:2},duration:{months:3}}),
+      choice({id:"later-project",label:"Retomar um projeto pessoal adiado",consequence:"Você volta a dedicar tempo a algo que continua tendo significado.",memory:"Retomar um projeto",effects:{creativity:1,discipline:1},duration:{months:4}})
+    ] : [
+      choice({id:"later-health",label:"Reavaliar hábitos e cuidar da saúde",consequence:"Você passa a prestar atenção ao que sustenta seu bem-estar no cotidiano.",memory:"Cuidar do próprio ritmo",effects:{health:2,resilience:1},duration:{months:3}}),
+      choice({id:"later-community",label:"Participar de algo importante para a comunidade",consequence:"Sua experiência se conecta a pessoas e necessidades além do círculo familiar.",memory:"Contribuir com a comunidade",effects:{sociability:1,empathy:1},duration:{months:4}}),
+      choice({id:"later-reflect",label:"Registrar histórias e lembranças da própria vida",consequence:"Ao organizar suas lembranças, você percebe como acontecimentos antigos continuam presentes.",memory:"Revisitar a própria trajetória",effects:{intelligence:1,creativity:1},duration:{months:2}})
+    ];
+  }
+  return { ...scene, title, paragraphs, choices };
+}
+
+// Cada decisão avança para um momento narrativo diferente dentro da mesma
+// fase da vida. O ciclo é determinístico e não depende de aleatoriedade.
 export function getScene(life) {
   const scene = buildScene(life);
   if (!scene || !scene.choices?.length || scene.chapter === "EPÍLOGO") return scene;
   const index = Math.max(0, life.sceneIndex ?? 0);
-  const offset = index % scene.choices.length;
-  const choices = [...scene.choices.slice(offset), ...scene.choices.slice(0, offset)];
+  const progressed = followUpScene(life, scene, index);
   const previous = (life.memories ?? []).at(-1);
   const passage = previous
     ? `Depois de “${previous.title ?? previous.description}”, o cotidiano não parece exatamente igual. O que aconteceu passa a fazer parte da maneira como você enfrenta este novo momento.`
     : "Ainda não existe uma história anterior para orientar suas decisões. Este é o começo.";
   return {
-    ...scene,
-    title: index === 0 ? scene.title : `${scene.title} · momento ${index + 1}`,
-    paragraphs: [...scene.paragraphs, passage],
-    choices
+    ...progressed,
+    title: index === 0 ? progressed.title : progressed.title,
+    paragraphs: [...progressed.paragraphs, passage]
   };
 }
