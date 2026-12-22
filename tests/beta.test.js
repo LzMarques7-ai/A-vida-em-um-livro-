@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createLife } from "../src/core/generation.js";
+import { createLife, createOrigin } from "../src/core/generation.js";
 import { applyChoice, endLife } from "../src/core/state.js";
 import { archiveLife } from "../src/core/archive.js";
 import { advanceTime } from "../src/core/time.js";
@@ -47,4 +47,19 @@ test("tempo preserva passagem de meses sem arredondar para anos prematuramente",
  const next=advanceTime(life,{months:11});
  assert.equal(next.age,0);
  assert.equal(next.time.month,11);
+});
+
+test("origens geradas possuem contextos coerentes e diferentes",()=>{
+ const first=createOrigin(()=>0.1);
+ const second=createOrigin(()=>0.9);
+ assert.ok(first.city && first.socialClass && first.structure);
+ assert.ok(first.resources>=0 && first.resources<=100);
+ assert.ok(first.stability>=0 && first.stability<=100);
+ assert.notEqual(first.city,second.city);
+ assert.notEqual(first.socialClass,second.socialClass);
+});
+test("estrutura familiar sorteada é respeitada pelos personagens gerados",()=>{
+ const life=createLife("Lia",()=>0.1);
+ assert.equal(life.characters.filter(person=>person.role==="mãe"||person.role==="pai").length,1);
+ assert.equal(life.origin.structure,"single");
 });
