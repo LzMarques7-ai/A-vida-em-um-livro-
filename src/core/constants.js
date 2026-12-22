@@ -1,32 +1,19 @@
 export const STORAGE_KEY = "a-vida-em-um-livro:save:v1";
 
 export const ORIGINS = [
-  {
-    city: "Curitiba",
-    state: "Paraná",
-    year: 2004,
-    family: "uma família trabalhadora de classe média",
-    household: "O apartamento é pequeno, mas há livros empilhados perto da janela e fotografias antigas na estante."
-  },
-  {
-    city: "Recife",
-    state: "Pernambuco",
-    year: 2007,
-    family: "uma família numerosa e de recursos modestos",
-    household: "A casa vive cheia de vozes, visitas inesperadas e histórias que parecem nunca terminar."
-  },
-  {
-    city: "Belo Horizonte",
-    state: "Minas Gerais",
-    year: 2005,
-    family: "uma família que está recomeçando",
-    household: "Há caixas ainda fechadas pelos cantos. Algumas mudanças começam antes mesmo de você chegar."
-  },
-  {
-    city: "Porto Alegre",
-    state: "Rio Grande do Sul",
-    year: 2003,
-    family: "uma família reservada e estável",
-    household: "A rotina da casa é tranquila, marcada por pequenos hábitos que todos parecem conhecer."
-  }
+ {city:"Curitiba",state:"Paraná",year:2004,region:"Sul",urban:"capital",era:"contemporânea",climate:"subtropical",familyClasses:["trabalhadora","média","média alta"],housing:["um apartamento antigo perto de uma avenida movimentada","uma casa geminada em um bairro residencial","um apartamento pequeno em um conjunto habitacional"],community:["A vizinhança mistura famílias antigas e pessoas que chegaram há pouco.","O bairro tem escolas, comércio de rua e uma praça onde as mesmas pessoas se encontram."]},
+ {city:"Recife",state:"Pernambuco",year:2007,region:"Nordeste",urban:"capital",era:"contemporânea",climate:"tropical",familyClasses:["trabalhadora","baixa","média"],housing:["uma casa estreita numa rua de movimento constante","uma casa simples onde o quintal vira ponto de encontro","um apartamento modesto perto de corredores de ônibus"],community:["Parentes e vizinhos participam bastante da rotina uns dos outros.","O bairro tem movimento desde cedo, com comércio, escola e conversas na calçada."]},
+ {city:"Belo Horizonte",state:"Minas Gerais",year:2005,region:"Sudeste",urban:"capital",era:"contemporânea",climate:"tropical de altitude",familyClasses:["trabalhadora","média","média alta"],housing:["um apartamento em uma rua inclinada e arborizada","uma casa de bairro com móveis de diferentes épocas","um imóvel alugado perto de uma região comercial"],community:["A vida do bairro acontece entre pequenos comércios, escolas e encontros conhecidos.","A família está reconstruindo a rotina depois de uma mudança importante."]},
+ {city:"Porto Alegre",state:"Rio Grande do Sul",year:2003,region:"Sul",urban:"capital",era:"contemporânea",climate:"subtropical",familyClasses:["trabalhadora","média","média alta"],housing:["um apartamento compacto perto de uma avenida","uma casa antiga com cômodos que guardam histórias","uma residência simples numa rua tranquila"],community:["A rotina é marcada por hábitos locais e relações de vizinhança duradouras.","O bairro muda aos poucos, entre novas construções e lugares que permanecem."]},
+ {city:"Salvador",state:"Bahia",year:2006,region:"Nordeste",urban:"capital",era:"contemporânea",climate:"tropical",familyClasses:["baixa","trabalhadora","média"],housing:["uma casa colorida numa rua movimentada","um apartamento simples numa área densamente habitada","uma casa compartilhada por parentes"],community:["A família mantém vínculos próximos com parentes que vivem nas redondezas.","Música, comércio e circulação de pessoas fazem parte da paisagem cotidiana."]},
+ {city:"Londrina",state:"Paraná",year:2008,region:"Sul",urban:"interior",era:"contemporânea",climate:"subtropical",familyClasses:["trabalhadora","média","média alta"],housing:["uma casa térrea em bairro familiar","um apartamento perto de escolas e lojas","uma casa alugada numa rua em expansão"],community:["A vizinhança é formada por famílias, estudantes e trabalhadores de diferentes áreas.","A cidade cresce e novas oportunidades começam a aparecer nos arredores."]},
+ {city:"Manaus",state:"Amazonas",year:2002,region:"Norte",urban:"capital",era:"contemporânea",climate:"equatorial",familyClasses:["baixa","trabalhadora","média"],housing:["uma casa de alvenaria numa rua quente e movimentada","um imóvel simples dividido entre familiares","uma casa com varanda e quintal"],community:["A rede de parentes e conhecidos tem papel importante no cotidiano.","O calor, os deslocamentos e a vida dos bairros moldam os ritmos da cidade."]},
+ {city:"Campinas",state:"São Paulo",year:2009,region:"Sudeste",urban:"interior",era:"contemporânea",climate:"tropical de altitude",familyClasses:["trabalhadora","média","média alta"],housing:["um apartamento em um bairro de expansão","uma casa de rua tranquila","um imóvel alugado perto de uma área comercial"],community:["Escolas, universidades, comércio e indústria convivem na paisagem da cidade.","A família vive entre a rotina de trabalho e as oportunidades de uma cidade em crescimento."]}
 ];
+
+export const FAMILY_CONTEXTS = {
+ baixa:{resources:[15,38],stability:[20,55],description:"A família precisa calcular gastos e lidar com imprevistos com pouca margem.",pressures:["instabilidade financeira","moradia compartilhada","trabalho com horários difíceis"],opportunities:["apoio de parentes","rede de vizinhos","criatividade para resolver problemas"]},
+ trabalhadora:{resources:[32,58],stability:[35,72],description:"A renda vem principalmente do trabalho e a organização da casa depende de planejamento.",pressures:["rotina puxada","orçamento controlado","pouco tempo livre"],opportunities:["apoio familiar","hábitos consistentes","valorização do estudo"]},
+ média:{resources:[48,76],stability:[50,82],description:"A família costuma manter as despesas em dia, mas precisa fazer escolhas para sustentar conforto e planos.",pressures:["expectativas de desempenho","compromissos financeiros","conciliação entre trabalho e família"],opportunities:["acesso a atividades","continuidade escolar","alguma margem de planejamento"]},
+ "média alta":{resources:[68,92],stability:[62,94],description:"A família dispõe de mais recursos e acesso a oportunidades, embora isso não elimine conflitos ou cobranças.",pressures:["expectativas elevadas","rotina ocupada","pressão por resultados"],opportunities:["acesso ampliado a atividades","rede profissional","maior flexibilidade material"]}
+};

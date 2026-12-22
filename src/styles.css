@@ -351,3 +351,80 @@ button:focus-visible, a:focus-visible {
 }
 
 .empty-record { max-width: 520px; color: var(--subtle); }
+
+
+.archive-shelf {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.archive-shelf h2 {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 400;
+}
+.archive-shelf p {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* Identidade temporal da narrativa */
+.life-timeline {
+  display: grid;
+  grid-template-columns: .9fr .8fr 1.3fr;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0 34px;
+  padding: 19px 0 17px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.timeline-date, .timeline-age, .timeline-place { display: grid; gap: 5px; min-width: 0; }
+.timeline-year { color: var(--accent); font-size: clamp(27px, 7vw, 39px); line-height: 1; letter-spacing: -.05em; }
+.timeline-age-value { color: var(--text); font-size: clamp(27px, 7vw, 39px); line-height: 1; letter-spacing: -.05em; }
+.timeline-caption { color: var(--subtle); font-family: system-ui, sans-serif; font-size: 8px; font-weight: 650; letter-spacing: .13em; }
+.timeline-place-value { overflow: hidden; color: var(--text); font-size: clamp(15px, 4vw, 20px); text-overflow: ellipsis; white-space: nowrap; }
+.story-chapter { margin-bottom: 15px; }
+.scene-title { margin-top: 0; }
+@media (max-width: 390px) {
+  .life-timeline { grid-template-columns: .85fr .75fr 1.2fr; gap: 7px; }
+  .timeline-caption { font-size: 7px; letter-spacing: .08em; }
+}
+
+
+/* Ficha editorial: habilidades e origem */
+.skill-card {
+  margin: 18px 0 24px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(135deg, rgba(200,167,123,.055), transparent 58%), var(--surface);
+}
+.skill-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.skill-card-title { color:var(--text); font-size:20px; letter-spacing:-.025em; }
+.skill-domain { flex:0 0 auto; padding:5px 8px; border:1px solid var(--border); color:var(--accent); font-family:system-ui,sans-serif; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+.skill-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:18px 0 12px; }
+.skill-stat { display:grid; gap:5px; padding:10px 8px; background:rgba(255,255,255,.025); }
+.skill-stat strong { color:var(--accent); font-size:20px; font-weight:450; font-variant-numeric:tabular-nums; }
+.skill-stat span { color:var(--subtle); font-family:system-ui,sans-serif; font-size:9px; line-height:1.4; }
+.skill-description { margin:14px 0; color:#c1bbb1; font-size:14px; line-height:1.65; }
+.skill-card .record-meta { margin-top:10px; }
+.skill-card .record-meta strong { color:var(--text); font-weight:600; }
+.profile-screen > .profile-section:first-of-type { margin-top:34px; }
+@media (max-width:360px) {
+  .skill-card { padding:15px 12px; }
+  .skill-stat { padding:8px 5px; }
+  .skill-stat strong { font-size:18px; }
+  .skill-stat span { font-size:8px; }
+}
+
+.world-banner{display:grid;gap:7px;margin:0 0 30px;padding:17px 18px;border:1px solid var(--border);border-left:2px solid var(--accent);background:linear-gradient(120deg,rgba(200,167,123,.09),transparent 72%),var(--surface)}
+.world-banner-kicker{color:var(--accent);font:650 9px system-ui,sans-serif;letter-spacing:.18em}
+.world-banner-title{font-size:clamp(20px,5vw,27px);font-weight:450;letter-spacing:-.025em}
+.world-banner-detail{color:var(--muted);font:11px/1.6 system-ui,sans-serif}

@@ -10,21 +10,22 @@ test("cria atributos completos dentro da escala permitida", () => {
   const attributes = createAttributes({ health: 120, curiosity: -10 });
   assert.equal(attributes.health, 100);
   assert.equal(attributes.curiosity, 0);
-  assert.equal(attributes.intelligence, 50);
+  assert.ok(attributes.intelligence >= 0 && attributes.intelligence <= 100);
   assert.equal(Object.keys(attributes).length, 9);
 });
 
 test("efeitos de atributos ignoram chaves desconhecidas e limitam valores", () => {
   const initial = createAttributes();
+  const originalCuriosity = initial.curiosity;
   const next = applyAttributeEffects(initial, { curiosity: 80, unknown: 10 });
   assert.equal(next.curiosity, 100);
   assert.equal(next.unknown, undefined);
-  assert.equal(initial.curiosity, 50);
+  assert.equal(initial.curiosity, originalCuriosity);
 });
 
 test("cria vida com sistemas de personagem separados", () => {
   const life = createLife("Alex");
-  assert.equal(life.schemaVersion, 2);
+  assert.equal(life.schemaVersion, 5);
   assert.equal(life.name, "Alex");
   assert.equal(life.personality.traits.openness >= 0, true);
   assert.deepEqual(life.skills, []);
@@ -49,14 +50,15 @@ test("escolha gera memória e atualiza estado sem alterar a vida anterior", () =
   assert.equal(next.age, 0);
 });
 
-test("duas escolhas avançam o tempo uma vez", () => {
+test("duas escolhas com duração padrão acumulam dois meses sem envelhecimento artificial", () => {
   const life = createLife("Alex");
   const choice = { id: "x", label: "Continuar" };
   const first = applyChoice(life, choice);
   const second = applyChoice(first, choice);
-  assert.equal(second.age, 1);
-  assert.equal(second.currentYear, life.currentYear + 1);
-  assert.equal(second.chapter, 2);
+  assert.equal(second.age, 0);
+  assert.equal(second.time.month, 2);
+  assert.equal(second.currentYear, life.currentYear);
+  assert.equal(second.chapter, 1);
 });
 
 test("habilidade evolui sem ultrapassar seu potencial", () => {
@@ -83,7 +85,8 @@ test("atividades descobrem habilidades e prática posterior desenvolve domínio"
   const first = applyChoice(life, choice, () => 0.5);
   assert.equal(first.skills.length, 1);
   assert.equal(first.skills[0].name, "Expressão visual");
-  assert.equal(first.skills[0].potential, 68);
+  assert.equal(first.skills[0].aptitude, 60);
+  assert.equal(first.skills[0].potential, 62);
   const second = applyChoice(first, choice, () => 0.5);
   assert.ok(second.skills[0].level > first.skills[0].level);
   assert.equal(second.skills[0].practice, 12);

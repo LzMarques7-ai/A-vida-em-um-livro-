@@ -2,7 +2,7 @@ name: Core tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta-0.3]
   pull_request:
     branches: [main]
 
