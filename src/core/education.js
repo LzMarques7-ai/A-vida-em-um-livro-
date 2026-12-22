@@ -18,7 +18,7 @@ export function createEducation(year, random=Math.random) {
 function range(min,max,random){return min+Math.floor(random()*(max-min+1));}
 
 export function applyEducationChoice(school,effects={},year=0,age=0,choiceId="") {
-  const next={...createEducation(year),...school,subjects:(school?.subjects??[]).map(item=>({...item})),history:[...(school?.history??[])],exams:[...(school?.exams??[])]};
+  const next={enrolled:false,grade:0,performance:50,attendance:90,motivation:55,progressMonths:0,subjects:[],teachers:[],classmates:[],exams:[],history:[],status:"fora da escola",schoolName:"Escola da comunidade",startedYear:null,graduated:false,repeatedYears:0,...school,subjects:(school?.subjects??[]).map(item=>({...item})),history:[...(school?.history??[])],exams:[...(school?.exams??[])]};
   if(effects.enroll&&!next.enrolled){next.enrolled=true;next.status="matriculado";next.startedYear=year;next.grade=effects.grade??1;}
   if(effects.grade!==undefined)next.grade=effects.grade;
   for(const key of ["performance","attendance","motivation"])if(effects[key]!==undefined)next[key]=clamp(effects.enroll?effects[key]:(next[key]??0)+effects[key]);
